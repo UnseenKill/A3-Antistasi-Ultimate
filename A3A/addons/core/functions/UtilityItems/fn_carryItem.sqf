@@ -55,7 +55,7 @@ _player setVariable ["A3A_actionIDdrop", _dropID];
 
     waitUntil {
         !alive _item || { !alive _player } ||
-        { lifestate _player isEqualTo "INCAPACITATED" } ||        // drop when ACE-unconscious
+        { lifeState _player isEqualTo "INCAPACITATED" } ||        // drop when ACE-unconscious
         { !(_player getVariable ["A3A_carryingObject", false]) } ||
         { _player isNotEqualTo attachedTo _item } ||
         { _isHQ && { !(_player inArea "Synd_HQ") } }
