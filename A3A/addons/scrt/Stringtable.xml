@@ -12208,7 +12208,6 @@
                 <Korean>위치가 "전선" 근처에 있다고 간주되기 위한 비우호적 위치까지의 거리.</Korean>
                 <French>Distance aux emplacements non alliés pour qu'un emplacement soit considéré comme proche de la "ligne de front".</French>
             </Key>
-            <Key ID="STR_intel_laptop_no_range_description">
             <Key ID="STR_params_maxSupportPoints">
                 <Original>Support Points Cap</Original>
                 <French>Nombre maximal de points d'appui</French>
