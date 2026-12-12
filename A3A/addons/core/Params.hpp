@@ -3217,8 +3217,8 @@ class Params
     {
         title = "$STR_params_LogLevel";
         tooltip = "$STR_params_LogLevel_desc";
-        values[] = {1,2,3,4};
-        texts[] = {"Error", "Info", "Debug", "Verbose"};
+        values[] = {1,2,3};
+        texts[] = {"Error", "Info", "Debug"};
         default = 2;
     };
 

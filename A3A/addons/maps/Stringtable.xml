@@ -518,14 +518,6 @@
                 <Chinesesimp>信息</Chinesesimp>
                 <Turkish>Bilgi</Turkish>
             </Key>
-            <Key ID="STR_antistasi_mission_info_journal_LogLevel_Verbose">
-                <Original>Verbose</Original>
-                <French>Détaillé</French>
-                <Russian>Подробный</Russian>
-                <Korean>세부 정보</Korean>
-                <Chinesesimp>详细</Chinesesimp>
-                <Turkish>Ayrıntılı</Turkish>
-            </Key>
             <Key ID="STR_antistasi_mission_info_journal_LogLevel_name">
                 <Original>Logging Level during setup</Original>
                 <French>Niveau d'enregistrement</French>

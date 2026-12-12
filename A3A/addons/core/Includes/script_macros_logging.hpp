@@ -104,9 +104,17 @@ _LOG_breakUpLogLine(_LOG_logLine) remoteExec ["A3A_fnc_localLog", 2]; \
 #endif
 
 #undef INFO
-#define INFO(MESSAGE) if (EGVAR(core,LogLevel) >= 1) then { LOG_SYS('INFO',MESSAGE) }
-#undef LOG
-#define LOG(MESSAGE) if (EGVAR(core,LogLevel) >= 3) then { LOG_SYS('LOG',MESSAGE) }
+#define INFO(MESSAGE) if (EGVAR(core,LogLevel) >= 2) then { LOG_SYS('INFO',MESSAGE) }
+
+#define DEBUG(MESSAGE) if (EGVAR(core,LogLevel) >= 3) then { LOG_SYS('DEBUG',MESSAGE) }
+#define DEBUG_1(MESSAGE,A) DEBUG(format[ARR_2(MESSAGE,A)])
+#define DEBUG_2(MESSAGE,A,B) DEBUG(format[ARR_3(MESSAGE,A,B)])
+#define DEBUG_3(MESSAGE,A,B,C) DEBUG(format[ARR_4(MESSAGE,A,B,C)])
+#define DEBUG_4(MESSAGE,A,B,C,D) DEBUG(format[ARR_5(MESSAGE,A,B,C,D)])
+#define DEBUG_5(MESSAGE,A,B,C,D,E) DEBUG(format[ARR_6(MESSAGE,A,B,C,D,E)])
+#define DEBUG_6(MESSAGE,A,B,C,D,E,F) DEBUG(format[ARR_7(MESSAGE,A,B,C,D,E,F)])
+#define DEBUG_7(MESSAGE,A,B,C,D,E,F,G) DEBUG(format[ARR_8(MESSAGE,A,B,C,D,E,F,G)])
+#define DEBUG_8(MESSAGE,A,B,C,D,E,F,G,H) DEBUG(format[ARR_8(MESSAGE,A,B,C,D,E,F,ARR_2(G,H))])
 // </CBA>
 
 #define Error(Message) ERROR(Message)
@@ -144,15 +152,15 @@ _LOG_breakUpLogLine(_LOG_logLine) remoteExec ["A3A_fnc_localLog", 2]; \
 #define Info_7(Message,A,B,C,D,E,F,G) INFO_7(Message,A,B,C,D,E,F,G)
 #define Info_8(Message,A,B,C,D,E,F,G,H) INFO_8(Message,A,B,C,D,E,F,G,H)
 
-#define Debug(Message) LOG(Message)
-#define Debug_1(Message,A) LOG_1(Message,A)
-#define Debug_2(Message,A,B) LOG_2(Message,A,B)
-#define Debug_3(Message,A,B,C) LOG_3(Message,A,B,C)
-#define Debug_4(Message,A,B,C,D) LOG_4(Message,A,B,C,D)
-#define Debug_5(Message,A,B,C,D,E) LOG_5(Message,A,B,C,D,E)
-#define Debug_6(Message,A,B,C,D,E,F) LOG_6(Message,A,B,C,D,E,F)
-#define Debug_7(Message,A,B,C,D,E,F,G) LOG_7(Message,A,B,C,D,E,F,G)
-#define Debug_8(Message,A,B,C,D,E,F,G,H) LOG_8(Message,A,B,C,D,E,F,G,H)
+#define Debug(Message) DEBUG(Message)
+#define Debug_1(Message,A) DEBUG_1(Message,A)
+#define Debug_2(Message,A,B) DEBUG_2(Message,A,B)
+#define Debug_3(Message,A,B,C) DEBUG_3(Message,A,B,C)
+#define Debug_4(Message,A,B,C,D) DEBUG_4(Message,A,B,C,D)
+#define Debug_5(Message,A,B,C,D,E) DEBUG_5(Message,A,B,C,D,E)
+#define Debug_6(Message,A,B,C,D,E,F) DEBUG_6(Message,A,B,C,D,E,F)
+#define Debug_7(Message,A,B,C,D,E,F,G) DEBUG_7(Message,A,B,C,D,E,F,G)
+#define Debug_8(Message,A,B,C,D,E,F,G,H) DEBUG_8(Message,A,B,C,D,E,F,G,H)
 
 #define Verbose(Message) LOG(Message)
 #define Verbose_1(Message,A) LOG_1(Message,A)
