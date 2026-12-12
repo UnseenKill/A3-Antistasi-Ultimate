@@ -34,6 +34,6 @@ if !assert(_serverID isEqualType false) exitWith { Error_1("%1: old-style save s
 
 Info_3("Deleting saved game serverID: %1, campaignID: %2, mapName: %3", _serverID, _campaignID, _mapName);
 
-[_campaignID] call A3OVG_fnc_purgePrefix;
+[_campaignID] call a3ovg_fnc_purgePrefix;
 
 nil;

@@ -4,6 +4,6 @@ ADDON = false;
 #include "XEH_PREP.hpp"
 ADDON = true;
 
-EFUNC(core,addGarageUserAction) = A3OVG_fnc_userActionOpenGarageAdd;
+EFUNC(core,addGarageUserAction) = a3ovg_fnc_userActionOpenGarageAdd;
 
 nil;

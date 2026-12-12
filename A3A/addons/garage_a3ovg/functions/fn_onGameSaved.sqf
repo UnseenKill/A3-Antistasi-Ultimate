@@ -24,6 +24,6 @@ Debug_2("%1: %2",QFUNC(onGameSaved),_this);
 
 Info("Saving A3OVG garage data.");
 
-[] call A3OVG_fnc_commitChanges;
+[] call a3ovg_fnc_commitChanges;
 
 nil;
