@@ -24,21 +24,6 @@
             Info_2("%1 did something with %2", player, _car);
             ServerInfo_2("%1 did something with %2", player, _car);
 
-    ~~~~ Logging Arrays
-
-        To log an array add 'Array' after the type
-        you can only one array with array log
-
-        To format the logged array elements add 'Format' after 'Array'
-
-        Syntax:
-            {Type}Array({Message}, {Array});
-            {Type}ArrayFormat({Message}, {Format}, {Array});
-
-        Example:
-            DebugArray("Valid placement Positions", _positions);
-            DebugArrayFormat("BombData", "Bomb: %1 | Guidance: %2 | Optimal target types: %3", _bombdata);
-
     ~~~~ Log output format
 
         Log output: "{Time UTC} | {Prefix} | {Log level} | File: {filename} | {Message}"
@@ -123,10 +108,6 @@ _LOG_breakUpLogLine(_LOG_logLine) remoteExec ["A3A_fnc_localLog", 2]; \
 #define ServerError_6(Message, A,B,C,D,E,F) if (0 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F]; _LOG_ServerMessage("Error",_msg) }
 #define ServerError_7(Message, A,B,C,D,E,F,G) if (0 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F,G]; _LOG_ServerMessage("Error",_msg) }
 #define ServerError_8(Message, A,B,C,D,E,F,G,H) if (0 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F,G,H]; _LOG_ServerMessage("Error",_msg) }
-#define ErrorArray(Message, Array) if (0 < RETDEF(LogLevel,4)) then { private _msg = (Message + " [" + _LOG_newLine + (Array joinString _LOG_newLine) + _LOG_newLine + "]"); _LOG_Message("Error",_msg); _LOG_ServerMessage("Error",_msg) }
-#define ServerErrorArray(Message, Array) if (0 < RETDEF(LogLevel,4)) then { _LOG_ServerMessage("Error", (Message + " [" + _LOG_newLine + (Array joinString _LOG_newLine) + _LOG_newLine + "]")) }
-#define ErrorArrayFormat(Message, Frmat, Array) if (0 < RETDEF(LogLevel,4)) then { private _msg = (Message + " [" + _LOG_newLine + (Array apply {format ([Frmat] + _x)} joinString _LOG_newLine) + _LOG_newLine + "]"); _LOG_Message("Error",_msg); _LOG_ServerMessage("Error",_msg) }
-#define ServerErrorArrayFormat(Message, Frmat, Array) if (0 < RETDEF(LogLevel,4)) then { _LOG_ServerMessage("Error", (Message + " [" + _LOG_newLine + (Array apply {format ([Frmat] + _x)} joinString _LOG_newLine) + _LOG_newLine + "]")) }
 
 #define Warning(Message) if (0 < RETDEF(LogLevel,4)) then { _LOG_Message("Warning",Message); if !(isServer) then {_LOG_ServerMessage("Warning",Message)} }
 #define Warning_1(Message,A) if (0 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A]; _LOG_Message("Warning",_msg); if !(isServer) then {_LOG_ServerMessage("Warning",_msg)} }
@@ -146,10 +127,6 @@ _LOG_breakUpLogLine(_LOG_logLine) remoteExec ["A3A_fnc_localLog", 2]; \
 #define ServerWarning_6(Message, A,B,C,D,E,F) if (0 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F]; _LOG_ServerMessage("Warning",_msg) }
 #define ServerWarning_7(Message, A,B,C,D,E,F,G) if (0 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F,G]; _LOG_ServerMessage("Warning",_msg) }
 #define ServerWarning_8(Message, A,B,C,D,E,F,G,H) if (0 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F,G,H]; _LOG_ServerMessage("Warning",_msg) }
-#define WarningArray(Message, Array) if (0 < RETDEF(LogLevel,4)) then { private _msg = (Message + " [" + _LOG_newLine + (Array joinString _LOG_newLine) + _LOG_newLine + "]"); _LOG_Message("Warning",_msg); _LOG_ServerMessage("Warning",_msg) }
-#define ServerWarningArray(Message, Array) if (0 < RETDEF(LogLevel,4)) then { _LOG_ServerMessage("Warning", (Message + " [" + _LOG_newLine + (Array joinString _LOG_newLine) + _LOG_newLine + "]")) }
-#define WarningArrayFormat(Message, Frmat, Array) if (0 < RETDEF(LogLevel,4)) then { private _msg = (Message + " [" + _LOG_newLine + (Array apply {format ([Frmat] + _x)} joinString _LOG_newLine) + _LOG_newLine + "]"); _LOG_Message("Warning",_msg); _LOG_ServerMessage("Warning",_msg) }
-#define ServerWarningArrayFormat(Message, Frmat, Array) if (0 < RETDEF(LogLevel,4)) then { _LOG_ServerMessage("Warning", (Message + " [" + _LOG_newLine + (Array apply {format ([Frmat] + _x)} joinString _LOG_newLine) + _LOG_newLine + "]")) }
 
 #define Info(Message) if (1 < RETDEF(LogLevel,4)) then { _LOG_Message("Info",Message) }
 #define Info_1(Message,A) if (1 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A]; _LOG_Message("Info",_msg) };
@@ -169,10 +146,6 @@ _LOG_breakUpLogLine(_LOG_logLine) remoteExec ["A3A_fnc_localLog", 2]; \
 #define ServerInfo_6(Message, A,B,C,D,E,F) if (1 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F]; _LOG_ServerMessage("Info",_msg) }
 #define ServerInfo_7(Message, A,B,C,D,E,F,G) if (1 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F,G]; _LOG_ServerMessage("Info",_msg) }
 #define ServerInfo_8(Message, A,B,C,D,E,F,G,H) if (1 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F,G,H]; _LOG_ServerMessage("Info",_msg) }
-#define InfoArray(Message,Array) if (1 < RETDEF(LogLevel,4)) then { _LOG_Message("Info",(Message + " [" + _LOG_newLine + (Array joinString _LOG_newLine) + _LOG_newLine + "]")) }
-#define ServerInfoArray(Message, Array) if (1 < RETDEF(LogLevel,4)) then { _LOG_ServerMessage("Info", (Message + " [" + _LOG_newLine + (Array joinString _LOG_newLine) + _LOG_newLine + "]")) }
-#define InfoArrayFormat(Message, Frmat, Array) if (1 < RETDEF(LogLevel,4)) then { _LOG_Message("Info", (Message + " [" + _LOG_newLine + (Array apply {format ([Frmat] + _x)} joinString _LOG_newLine) + _LOG_newLine + "]")) }
-#define ServerInfoArrayFormat(Message, Frmat, Array) if (1 < RETDEF(LogLevel,4)) then { _LOG_ServerMessage("Info", (Message + " [" + _LOG_newLine + (Array apply {format ([Frmat] + _x)} joinString _LOG_newLine) + _LOG_newLine + "]")) }
 
 #define Debug(Message) if (2 < RETDEF(LogLevel,4)) then { _LOG_Message("Debug",Message) }
 #define Debug_1(Message,A) if (2 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A]; _LOG_Message("Debug",_msg) }
@@ -192,10 +165,6 @@ _LOG_breakUpLogLine(_LOG_logLine) remoteExec ["A3A_fnc_localLog", 2]; \
 #define ServerDebug_6(Message, A,B,C,D,E,F) if (2 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F]; _LOG_ServerMessage("Debug",_msg) }
 #define ServerDebug_7(Message, A,B,C,D,E,F,G) if (2 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F,G]; _LOG_ServerMessage("Debug",_msg) }
 #define ServerDebug_8(Message, A,B,C,D,E,F,G,H) if (2 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F,G,H]; _LOG_ServerMessage("Debug",_msg) }
-#define DebugArray(Message,Array) if (2 < RETDEF(LogLevel,4)) then { _LOG_Message("Debug",(Message + " [" + _LOG_newLine + (Array joinString _LOG_newLine) + _LOG_newLine + "]")) }
-#define ServerDebugArray(Message, Array) if (2 < RETDEF(LogLevel,4)) then { _LOG_ServerMessage("Debug", (Message + " [" + _LOG_newLine + (Array joinString _LOG_newLine) + _LOG_newLine + "]")) }
-#define DebugArrayFormat(Message, Frmat, Array) if (2 < RETDEF(LogLevel,4)) then { _LOG_Message("Debug", (Message + " [" + _LOG_newLine + (Array apply {format ([Frmat] + _x)} joinString _LOG_newLine) + _LOG_newLine + "]")) }
-#define ServerDebugArrayFormat(Message, Frmat, Array) if (2 < RETDEF(LogLevel,4)) then { _LOG_ServerMessage("Debug", (Message + " [" + _LOG_newLine + (Array apply {format ([Frmat] + _x)} joinString _LOG_newLine) + _LOG_newLine + "]")) }
 
 #define Verbose(Message) if (3 < RETDEF(LogLevel,4)) then { _LOG_Message("Verbose",Message) }
 #define Verbose_1(Message,A) if (3 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A]; _LOG_Message("Verbose",_msg) }
@@ -215,10 +184,6 @@ _LOG_breakUpLogLine(_LOG_logLine) remoteExec ["A3A_fnc_localLog", 2]; \
 #define ServerVerbose_6(Message, A,B,C,D,E,F) if (3 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F]; _LOG_ServerMessage("Verbose",_msg) }
 #define ServerVerbose_7(Message, A,B,C,D,E,F,G) if (3 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F,G]; _LOG_ServerMessage("Verbose",_msg) }
 #define ServerVerbose_8(Message, A,B,C,D,E,F,G,H) if (3 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F,G,H]; _LOG_ServerMessage("Verbose",_msg) }
-#define VerboseArray(Message,Array) if (3 < RETDEF(LogLevel,4)) then { _LOG_Message("Verbose",(Message + " [" + _LOG_newLine + (Array joinString _LOG_newLine) + _LOG_newLine + "]")) }
-#define ServerVerboseArray(Message, Array) if (3 < RETDEF(LogLevel,4)) then { _LOG_ServerMessage("Verbose", (Message + " [" + _LOG_newLine + (Array joinString _LOG_newLine) + _LOG_newLine + "]")) }
-#define VerboseArrayFormat(Message, Frmat, Array) if (3 < RETDEF(LogLevel,4)) then { _LOG_Message("Verbose", (Message + " [" + _LOG_newLine + (Array apply {format ([Frmat] + _x)} joinString _LOG_newLine) + _LOG_newLine + "]")) }
-#define ServerVerboseArrayFormat(Message, Frmat, Array) if (3 < RETDEF(LogLevel,4)) then { _LOG_ServerMessage("Verbose", (Message + " [" + _LOG_newLine + (Array apply {format ([Frmat] + _x)} joinString _LOG_newLine) + _LOG_newLine + "]")) }
 
 #ifdef __A3_DEBUG__
     #define Trace(MESSAGE) _LOG_Message_FileLine("Trace",MESSAGE,__FILE__,__LINE__)
@@ -238,10 +203,6 @@ _LOG_breakUpLogLine(_LOG_logLine) remoteExec ["A3A_fnc_localLog", 2]; \
     #define ServerTrace_6(MESSAGE,A,B,C,D,E,F) if (2 < RETDEF(LogLevel,4)) then { _LOG_ServerMessage("Trace",PFORMAT_6(MESSAGE,A,B,C,D,E,F)) }
     #define ServerTrace_7(MESSAGE,A,B,C,D,E,F,G) if (2 < RETDEF(LogLevel,4)) then { _LOG_ServerMessage("Trace",PFORMAT_7(MESSAGE,A,B,C,D,E,F,G)) }
     #define ServerTrace_8(MESSAGE,A,B,C,D,E,F,G,H) if (2 < RETDEF(LogLevel,4)) then { _LOG_ServerMessage("Trace",PFORMAT_8(MESSAGE,A,B,C,D,E,F,G,H)) }
-    #define TraceArray(Message,Array) if (2 < RETDEF(LogLevel,4)) then { _LOG_Message("Trace", (Message + " [" + _LOG_newLine + (Array joinString _LOG_newLine) + _LOG_newLine + "]")) }
-    #define ServerTraceArray(Message,Array) if (2 < RETDEF(LogLevel,4)) then { _LOG_ServerMessage("Trace", (Message + " [" + _LOG_newLine + (Array joinString _LOG_newLine) + _LOG_newLine + "]")) }
-    #define TraceArrayFormat(Message,Frmat,Array) if (2 < RETDEF(LogLevel,4)) then { _LOG_Message("Trace", (Message + " [" + _LOG_newLine + (Array apply {format ([Frmat] + _x)} joinString _LOG_newLine) + _LOG_newLine + "]")) }
-    #define ServerTraceArrayFormat(Message,Frmat,Array) if (2 < RETDEF(LogLevel,4)) then { _LOG_ServerMessage("Trace", (Message + " [" + _LOG_newLine + (Array apply {format ([Frmat] + _x)} joinString _LOG_newLine) + _LOG_newLine + "]")) }
 #else
     #define Trace(Message)
     #define Trace_1(Message,A)
@@ -260,9 +221,5 @@ _LOG_breakUpLogLine(_LOG_logLine) remoteExec ["A3A_fnc_localLog", 2]; \
     #define ServerTrace_6(Message,A,B,C,D,E,F)
     #define ServerTrace_7(Message,A,B,C,D,E,F,G)
     #define ServerTrace_8(Message,A,B,C,D,E,F,G,H)
-    #define TraceArray(Message, Array)
-    #define ServerTraceArray(Message, Array)
-    #define TraceArrayFormat(Message, Frmat, Array)
-    #define ServerTraceArrayFormat(Message, Frmat, Array)
 #endif // __A3_DEBUG__
 #endif // A3A_SCRIPT_MACROS_LOGGING_HPP

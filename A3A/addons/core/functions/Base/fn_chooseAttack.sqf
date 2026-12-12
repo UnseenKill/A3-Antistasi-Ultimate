@@ -71,7 +71,7 @@ Debug("Final target choice list:");
 private _arePunishmentsAllowed = ((enablePunishments isEqualTo 1) && (tierWar >= A3U_setting_tierWarPunishments));
 
 Info("Logging available targets: Original, Culled");
-InfoArray("Original Targets:",_targets);
+Info_1("Original Targets: %1",_targets);
 
 private _minWeight = selectMax _weights / 10;
 private _culledTargets = [];
@@ -80,7 +80,7 @@ private _culledTargets = [];
     if (_weight > _minWeight) then { _culledTargets append [_x, _weight] };
 } forEach _targets;
 
-InfoArray("Culled Targets:",_culledTargets);
+Info_1("Culled Targets: %1",_culledTargets);
 
 // Now we just pick a target
 private _target = selectRandomWeighted _culledTargets;
