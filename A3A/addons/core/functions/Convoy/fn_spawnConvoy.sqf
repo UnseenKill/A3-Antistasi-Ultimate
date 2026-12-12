@@ -47,7 +47,7 @@ private _airVehicles = [];
 private _landVehicles = [];
 
 Info_1("Spawning in convoy %1",_convoyID);
-Verbose("Convoy Units: %1",_units);
+Verbose_1("Convoy Units: %1",_units);
 
 for "_i" from 0 to ((count _units) - 1) do
 {
