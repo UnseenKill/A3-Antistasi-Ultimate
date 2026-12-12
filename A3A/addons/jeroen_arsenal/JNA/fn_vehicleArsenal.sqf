@@ -110,8 +110,6 @@
 	["passthrough","armor","maximumLoad","mass"],\
 	[false,false,false,false]
 
-#define ERROR if !(_item in _disabledItems) then {_disabledItems set [count _disabledItems,_item];};
-
 disableSerialization;
 
 // Calculate the minimum number of an item needed before non-members can take it
