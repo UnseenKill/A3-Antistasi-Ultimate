@@ -41,7 +41,7 @@ if((_group getVariable ["A3A_canCallSupportAt", -1]) > time) exitWith {};
 private _timeToCallSupport = (10 + random 5) / A3A_balancePlayerScale;
 _group setVariable ["A3A_canCallSupportAt", time + 15*_timeToCallSupport];
 
-ServerDebug_4("Leader of %1 (side %2) is starting to request support against %3 (type %4)",_group,_side,_target,typeOf _target);
+Debug_4("Leader of %1 (side %2) is starting to request support against %3 (type %4)",_group,_side,_target,typeOf _target);
 
 //Lower skill of group leader to simulate radio communication (!!!Barbolanis idea!!!)
 // Maintain differential leader skills (see NATOinit)
@@ -63,12 +63,12 @@ if(_groupLeader call A3A_fnc_canFight) then
     private _revealed = [getPosATL _groupLeader, side _group] call A3A_fnc_calculateSupportCallReveal;
     private _precision = if !(_target isEqualType objNull) then [{ 0 }, { _group knowsAbout _target }];
     //Starting the support
-    ServerDebug_2("%1 managed to request support, reveal value is %2",_group,_revealed);
+    Debug_2("%1 managed to request support, reveal value is %2",_group,_revealed);
     [_side, _target, getPosATL _groupLeader, _precision, _revealed] remoteExec ["A3A_fnc_requestSupport", 2];
 }
 else
 {
     //Support call failed, reset cooldown
-    ServerDebug_1("%1 failed to request support as the leader is dead or down",_group);
+    Debug_1("%1 failed to request support as the leader is dead or down",_group);
     _group setVariable ["A3A_canCallSupportAt", nil];
 };

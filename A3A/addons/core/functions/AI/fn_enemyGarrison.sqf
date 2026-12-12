@@ -35,7 +35,7 @@ if (!isNil "_AIScriptHandle") then { terminate _AIScriptHandle; _group setVariab
 private _despawnerHandle = _group getVariable "A3A_despawnerHandle";
 if (!isNil "_despawnerHandle") then { terminate _despawnerHandle; _group setVariable ["A3A_despawnerHandle", nil]; };
 
-ServerDebug_2("Adding group %1 to garrison at %2",_group,_marker);
+Debug_2("Adding group %1 to garrison at %2",_group,_marker);
 
 // Add units to the garrison list
 private _unitTypes = units _group apply { _x getVariable "unitType" };

@@ -59,7 +59,7 @@ while {true} do
     };
     if (_vehIndex == -1) exitWith {};				// external abort
     if (_vehicle distance _destination < 50) exitWith {
-        ServerDebug("Vehicle arrived at destination");
+        Debug("Vehicle arrived at destination");
         { deleteWaypoint _x } forEachReversed waypoints (group _vehicle);
         if !(isNull (gunner _vehicle)) then { // If the vehicle has gunner, make them patrol
             [(group _vehicle), "Patrol_Area", 25, 100, 250, true, _destination, false] call A3A_fnc_patrolLoop;

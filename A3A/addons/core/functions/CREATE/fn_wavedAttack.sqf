@@ -81,7 +81,7 @@ while {_wave <= _maxWaves and !_victory} do
         private _reqSupports = round (_vehCount * (0.1 + random 0.1 + (5 + tierWar) * 0.025) * ([1, 0.4] select _lowAir));
         _countNewSupport = 1 max (_reqSupports - _remSupports);
 
-        ServerDebug_3("Remaining air supports %1, plus %2 attack helis. Adding %3 air supports",_airSupports,count _attackHelis,_countNewSupport);
+        Debug_3("Remaining air supports %1, plus %2 attack helis. Adding %3 air supports",_airSupports,count _attackHelis,_countNewSupport);
     };
     _vehCount = _vehCount - _countNewSupport;
 

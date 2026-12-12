@@ -33,7 +33,7 @@ params ["_group"];
 // We exit here if the group is empty. It's a waste of performance to handle empty groups.
 if (units _group isEqualTo []) exitWith {
     if (PATCOM_DEBUG) then {
-        ServerDebug_1("PATCOM | Group Eliminated, Exiting PATCOM Group: %1",_group);
+        Debug_1("PATCOM | Group Eliminated, Exiting PATCOM Group: %1",_group);
     };
 };
 
@@ -56,7 +56,7 @@ if (_knownEnemies isNotEqualTo []) then {
 };
 
 if (PATCOM_DEBUG) then {
-    ServerDebug_3("PATCOM | Group: %1 | Current Orders: %2 | Group State: %3",_group,_currentOrders,_group getVariable "PATCOM_Group_State");
+    Debug_3("PATCOM | Group: %1 | Current Orders: %2 | Group State: %3",_group,_currentOrders,_group getVariable "PATCOM_Group_State");
 };
 
 if (_currentOrders == "Patrol_Attack") exitWith {

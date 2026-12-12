@@ -24,7 +24,7 @@ params ["_supportName", "_side", "_resPool", "_sleepTime", "_targPos", "_base", 
 sleep _sleepTime;
 
 // Now spawn the actual QRF
-ServerDebug_3("%1 attempting to create force with %2 transport and %3 attack vehicles",_supportName,_vehCount-_attackCount,_attackCount);
+Debug_3("%1 attempting to create force with %2 transport and %3 attack vehicles",_supportName,_vehCount-_attackCount,_attackCount);
 
 private _data = switch (_qrfType) do {
     case "LAND": {
@@ -74,7 +74,7 @@ while {true} do
     if (_travelling and {-1 != _cargoGroups findIf { leader _x distance2D _targPos < 300 }}) then {
         _travelling = false;
         _searchTime = time + 600;           // give it 10 minutes to find a target
-        ServerDebug_1("%1 is approaching its objective",_supportName);
+        Debug_1("%1 is approaching its objective",_supportName);
     };
 
     if (!_travelling and {time > _searchTime}) then {

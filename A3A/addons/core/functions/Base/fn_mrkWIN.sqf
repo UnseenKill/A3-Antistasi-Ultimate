@@ -25,7 +25,7 @@ params ["_flagX","_caller","_actionID","_argument"];
 
 if (_caller isNotEqualTo player) exitWith {
     // These can only get called if someone updates the functionality and forgets to update this.
-    ServerError("Flag action mrkWIN must be locally called");
+    Error("Flag action mrkWIN must be locally called");
 };
 
 private _markerX = [airportsX + resourcesX + factories + outposts + seaports + milbases, getPosATL _flagX] call BIS_fnc_nearestPosition;
@@ -40,7 +40,7 @@ private _outpostGridSquare = mapGridPosition _markerPos;
 
 if (sidesX getVariable [_markerX,sideUnknown] == teamPlayer) exitWith {};
 
-if !(player call A3A_fnc_canFight) exitWith { ServerError("Action somehow used by dead or unconscious player?") };
+if !(player call A3A_fnc_canFight) exitWith { Error("Action somehow used by dead or unconscious player?") };
 if (captive player) exitWith {[localize "STR_A3A_Base_mrkWin_header", localize "STR_A3A_Base_mrkWin_noundercover"] call SCRT_fnc_misc_deniedHint;};
 if ((_markerX in airportsX) and {tierWar < 3}) exitWith {[localize "STR_A3A_Base_mrkWin_header", localize "STR_A3A_Base_mrkWin_noairpwl3"] call SCRT_fnc_misc_deniedHint;};
 if ((_markerX in milbases) and {tierWar < 3}) exitWith {[localize "STR_A3A_Base_mrkWin_header", localize "STR_A3A_Base_mrkWin_nomilwl3"] call SCRT_fnc_misc_deniedHint;};

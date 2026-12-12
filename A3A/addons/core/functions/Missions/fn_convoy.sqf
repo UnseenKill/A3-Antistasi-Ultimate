@@ -199,7 +199,7 @@ private _resourcesSpent = 0;
 
 private _fnc_spawnConvoyVehicle = {
     params ["_vehType", "_markName"];
-    ServerDebug_1("Spawning vehicle type %1",_vehType);
+    Debug_1("Spawning vehicle type %1",_vehType);
 
     // Find location down route
     _pathState = [_route, [20, 0] select (_pathState isEqualTo []), _pathState] call A3A_fnc_findPosOnRoute;
@@ -409,7 +409,7 @@ private _fnc_applyResults =
     };
 
 #define CONVOY_MISSION_STATUS_ARRAY ["lost", "won"]
-    ServerDebug_2("Rebels %1 a %2 convoy mission",CONVOY_MISSION_STATUS_ARRAY select _success,_type);
+    Debug_2("Rebels %1 a %2 convoy mission",CONVOY_MISSION_STATUS_ARRAY select _success,_type);
 };
 
 if (_convoyType isEqualTo "Ammunition") then

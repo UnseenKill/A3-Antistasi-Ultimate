@@ -47,7 +47,7 @@ while {_countX < _patrolCount} do {
 
 	_spawnPosition = [_markerPosition, 25, round (((markerSize _marker) select 0) / 2), 2, 0, -1, 0] call A3A_fnc_getSafePos;
 	if (_spawnPosition isEqualTo [0,0]) exitWith {
-		ServerDebug("Unable to find spawn position for patrol unit.");
+		Debug("Unable to find spawn position for patrol unit.");
 	};
 
 	_groupX = [_spawnPosition, _side, _typeGroup, false, true] call A3A_fnc_spawnGroup;
