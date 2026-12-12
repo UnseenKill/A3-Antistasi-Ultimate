@@ -27,15 +27,4 @@ class Params
         };
         default = 2;
     };
-    class A3A_logDebugConsole
-    {
-        title = "$STR_antistasi_mission_info_journal_A3A_logDebugConsole_name";
-        values[] = {-1,1,2};
-        texts[] = {
-            "$STR_antistasi_mission_info_journal_A3A_logDebugConsole_None",
-            "$STR_antistasi_mission_info_journal_A3A_logDebugConsole_All_none_dev",
-            "$STR_antistasi_mission_info_journal_A3A_logDebugConsole_Dev"
-        };
-        default = 1;
-    };
 };

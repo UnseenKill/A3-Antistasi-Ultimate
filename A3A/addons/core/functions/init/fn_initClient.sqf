@@ -3,7 +3,7 @@ FIX_LINE_NUMBERS()
 
 //Make sure logLevel is always initialised.
 //This should be overridden by the server, as appropriate. Hence the nil check.
-if (isNil "logLevel") then { logLevel = 2; A3A_logDebugConsole = 1 };
+if (isNil "logLevel") then { logLevel = 2 };
 
 Info("initClient started");
 A3A_clientVersion = QUOTE(VERSION);

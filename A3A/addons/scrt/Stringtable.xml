@@ -10423,45 +10423,6 @@
                 <Korean>서버에서 비회원이 사용할 수 있기 전에 아센널에 있어야 하는 항목의 수량입니다. 잠금 해제가 전역적으로 비활성화되면 반군 AI도 이 수량에 도달할 때까지 장비를 사용할 수 없습니다.</Korean>
                 <Chinesesimp>武器库中某个物品的数量，非成员在服务器上可以使用它之前必须拥有。当全局禁用解锁时，叛军AI也无法使用该装备，直到达到该数量为止。</Chinesesimp>
             </Key>
-            <Key ID="STR_params_A3A_logDebugConsole">
-                <Original>Log debug console use</Original>
-                <French>Utilisation de la console de débogage</French>
-                <Russian>Логировать использование отладочной консоли</Russian>
-                <Korean>디버그 콘솔 사용 기록</Korean>
-                <Chinesesimp>记录调试控制台的使用情况</Chinesesimp>
-                <Turkish>Hata ayıklama konsolu kullanımını günlüğe kaydet</Turkish>
-            </Key>
-            <Key ID="STR_params_A3A_logDebugConsole_all">
-                <Original>All</Original>
-                <French>Tout</French>
-                <Russian>Логировать всех</Russian>
-                <Korean>모두</Korean>
-                <Chinesesimp>全部</Chinesesimp>
-                <Turkish>Hepsi</Turkish>
-            </Key>
-            <Key ID="STR_params_A3A_logDebugConsole_allnondev">
-                <Original>Log Non-Developers</Original>
-                <French>Log Non-Développeurs</French>
-                <Russian>Логировать не-разработчиков</Russian>
-                <Korean>비개발자 로그</Korean>
-                <Chinesesimp>记录非开发者</Chinesesimp>
-                <Turkish>Geliştirici Olmayanları Günlüğe Kaydet</Turkish>
-            </Key>
-            <Key ID="STR_params_A3A_logDebugConsole_desc">
-                <Original>Create a server log entry when certain types of players use the debug console. No players, all non-developer players, or all players.</Original>
-                <French>Créer une entrée de journal serveur lorsque certains types de joueurs utilisent la console de débogage. Aucun joueur, tous les joueurs non-développeurs ou tous les joueurs.</French>
-                <Russian>Создаёт запись в логе сервера, когда определённые типы игроков используют отладочную консоль. Режимы: игнорировать всех, логировать только тех, кто не является разработчиком или логировать всех.</Russian>
-                <Korean>특정 유형의 플레이어가 디버그 콘솔을 사용할 때 서버 로그 항목을 생성합니다. 플레이어 없음, 모든 비개발자 플레이어 또는 모든 플레이어.</Korean>
-                <Chinesesimp>当某些类型的玩家使用调试控制台时创建服务器日志条目。没有玩家，所有非开发者玩家，或所有玩家。</Chinesesimp>
-            </Key>
-            <Key ID="STR_params_A3A_logDebugConsole_none">
-                <Original>None</Original>
-                <French>Aucun</French>
-                <Russian>Игнорировать всех</Russian>
-                <Korean>없음</Korean>
-                <Chinesesimp>无</Chinesesimp>
-                <Turkish>Hiçbiri</Turkish>
-            </Key>
             <Key ID="STR_params_A3A_no_limit">
                 <Original>No limit</Original>
                 <French>Aucune limite</French>

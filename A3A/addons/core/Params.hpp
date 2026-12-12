@@ -3221,14 +3221,6 @@ class Params
         texts[] = {"Error", "Info", "Debug", "Verbose"};
         default = 2;
     };
-    class A3A_logDebugConsole: DevelopmentParams
-    {
-        title = "$STR_params_A3A_logDebugConsole";
-        tooltip = "$STR_params_A3A_logDebugConsole_desc";
-        values[] = {-1,1,2};
-        texts[] = {"$STR_params_A3A_logDebugConsole_none", "$STR_params_A3A_logDebugConsole_allnondev", "$STR_params_A3A_logDebugConsole_all"};
-        default = 1;
-    };
 
     class DeprecatedParamsSpacer : AllParams
     {
