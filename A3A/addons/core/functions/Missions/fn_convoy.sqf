@@ -165,7 +165,7 @@ private _taskId = "CONVOY" + str A3A_taskCount;
 [[teamPlayer,civilian],_taskId,[_textX,_taskTitle,_mrkDest],_posDest,false,0,true,_taskIcon,true] call BIS_fnc_taskCreate;
 [_taskId, "CONVOY", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
 
-ServerInfo_3("%1 convoy mission created from %2 to %3",_convoyType,_mrkOrigin,_mrkDest);
+Info_3("%1 convoy mission created from %2 to %3",_convoyType,_mrkOrigin,_mrkDest);
 
 
 // *********** Convoy vehicle spawning ***********************
@@ -361,14 +361,14 @@ if (_resPool != "legacy") then {
 sleep 2;
 {_x allowDamage true} forEach _vehiclesX;
 {_x allowDamage true; if (isNull objectParent _x) then {deleteVehicle _x}} forEach _soldiers;
-ServerInfo_2("Spawn performed: %1 ground vehicles, %2 soldiers",count _vehiclesX,count _soldiers);
+Info_2("Spawn performed: %1 ground vehicles, %2 soldiers",count _vehiclesX,count _soldiers);
 
 
 // Send the vehicles after the delay
 
 sleep (60*_startDelay);
 _route = _route select [_pathState#2, count _route];        // remove navpoints that we already passed while spawning
-ServerInfo("Convoy mission under way");
+Info("Convoy mission under way");
 
 // This array is used to share remaining convoy vehicles between threads
 private _convoyVehicles = +_vehiclesX;

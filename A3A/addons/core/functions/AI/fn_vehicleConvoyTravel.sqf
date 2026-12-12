@@ -55,7 +55,7 @@ while {true} do
 
     // Exit conditions
     if (!canMove _vehicle || !alive driver _vehicle || { lifeState driver _vehicle == "INCAPACITATED" }) exitWith {
-        ServerInfo("Vehicle or driver died during travel, abandoning");
+        Info("Vehicle or driver died during travel, abandoning");
     };
     if (_vehIndex == -1) exitWith {};				// external abort
     if (_vehicle distance _destination < 50) exitWith {
@@ -81,7 +81,7 @@ while {true} do
         _timeout = time + (_vehicle distance2D _nextPos);
     };
     if (!_critical && time > _timeout) exitWith {
-        ServerInfo("Vehicle stuck during travel, abandoning");
+        Info("Vehicle stuck during travel, abandoning");
     };
 
     // Hack to work around Arma bugging out and refusing to path

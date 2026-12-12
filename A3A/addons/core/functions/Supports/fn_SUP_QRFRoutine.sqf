@@ -42,7 +42,7 @@ private _data = switch (_qrfType) do {
 };
 
 _data params ["_resources", "_vehicles", "_crewGroups", "_cargoGroups"];
-ServerInfo_1("Spawn performed: Vehicles %1",_vehicles apply { typeOf _x });
+Info_1("Spawn performed: Vehicles %1",_vehicles apply { typeOf _x });
 
 // Update the resource usage for the final value
 [_estResources - _resources, _side, _resPool] remoteExec ["A3A_fnc_addEnemyResources", 2];
@@ -64,11 +64,11 @@ while {true} do
 {
     private _curSoldiers = { !fleeing _x and _x call A3A_fnc_canFight } count _soldiers;
     if (_curSoldiers <= count _soldiers * 0.25) exitWith {
-        ServerInfo_1("QRF %1 has been defeated, starting retreat",_supportName);
+        Info_1("QRF %1 has been defeated, starting retreat",_supportName);
     };
     if (time > _timeOut) exitWith {
         // Still need this in case a QRF knows about enemies but isn't dealing with them
-        ServerInfo_1("QRF %1 has timed out, starting retreat",_supportName);
+        Info_1("QRF %1 has timed out, starting retreat",_supportName);
     };
 
     if (_travelling and {-1 != _cargoGroups findIf { leader _x distance2D _targPos < 300 }}) then {
@@ -80,7 +80,7 @@ while {true} do
     if (!_travelling and {time > _searchTime}) then {
         // objNull distance2d [anything] is 1e10
         if (-1 == _cargoGroups findIf { (leader _x findNearestEnemy _targPos) distance2D _targPos < 500 }) then {
-            ServerInfo_1("%1 has no nearby targets, returning",_supportName);
+            Info_1("%1 has no nearby targets, returning",_supportName);
             break;
         };
     };

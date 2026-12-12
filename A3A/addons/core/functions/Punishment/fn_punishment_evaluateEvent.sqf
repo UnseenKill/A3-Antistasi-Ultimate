@@ -85,12 +85,12 @@ private _notifyInstigator = {
 private _logPvPHurt = {
     if (!(_victim isKindOf "Man")) exitWith {};
     private _killStats = format ["PVPHURT | Rebel %1 [%2]%3", name _instigator, getPlayerUID _instigator, _victimStats];
-    ServerInfo(_killStats);
+    Info(_killStats);
 };
 private _logPvPAttack = {
     if (!(_victim isKindOf "Man")) exitWith {};
     private _killStats = format ["PVPATTACK | PvP %1 [%2]%3", name _instigator, getPlayerUID _instigator, _victimStats];
-    ServerInfo(_killStats);
+    Info(_killStats);
 };
 
 ///////////////Checks if is FF//////////////

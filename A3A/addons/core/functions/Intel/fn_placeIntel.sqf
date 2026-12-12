@@ -55,7 +55,7 @@ private _searchArray = _listvnslum
 private _allBuildings = nearestObjects [getMarkerPos _marker, _searchArray, _radius, true];
 
 if(_allBuildings isEqualTo []) exitWith {
-	ServerInfo_1("No suitable buildings found on marker %1",_marker);
+	Info_1("No suitable buildings found on marker %1",_marker);
 };
 
 private _building = selectRandom _allBuildings;

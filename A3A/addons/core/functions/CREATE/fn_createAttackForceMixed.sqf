@@ -95,7 +95,7 @@ if (_landCount > 0) then
 
         [-(_data#0), _side, _resPool] remoteExec ["A3A_fnc_addEnemyResources", 2];
 
-        ServerInfo_2("Spawn performed: Ground vehicles %1 from %2",_data#1 apply {typeOf _x},_landBase);
+        Info_2("Spawn performed: Ground vehicles %1 from %2",_data#1 apply {typeOf _x},_landBase);
 
         // If we didn't manage to spawn enough land vehicles, try another base
         _landCount = _landCount - count (_data#1);
@@ -142,7 +142,7 @@ if (_airBase != "" && !(_isPolice)) then
         _cargoGroups append _data#3;
         [-(_data#0), _side, _resPool] remoteExec ["A3A_fnc_addEnemyResources", 2];
 
-        ServerInfo_1("Spawn performed: Orbital vehicles %1",_data#1 apply {typeOf _x});
+        Info_1("Spawn performed: Orbital vehicles %1",_data#1 apply {typeOf _x});
     } else {
         private _data = [_side, _airBase, _targPos, _resPool, _airCount, _attackCount, _tier, _troops] call A3A_fnc_createAttackForceAir;
         _resourcesSpent = _resourcesSpent + _data#0;
@@ -151,7 +151,7 @@ if (_airBase != "" && !(_isPolice)) then
         _cargoGroups append _data#3;
         [-(_data#0), _side, _resPool] remoteExec ["A3A_fnc_addEnemyResources", 2];
 
-        ServerInfo_1("Spawn performed: Air vehicles %1",_data#1 apply {typeOf _x});
+        Info_1("Spawn performed: Air vehicles %1",_data#1 apply {typeOf _x});
     };
 };
 
