@@ -665,10 +665,10 @@ class CfgFunctions
         };
 
         class ShortID {
-        file = QPATHTOFOLDER(functions\Utility\ShortID);
-        class shortID_create {};
-        class shortID_format {};
-        class shortID_init {};
+            file = QPATHTOFOLDER(functions\Utility\ShortID);
+            class shortID_create {};
+            class shortID_format {};
+            class shortID_init {};
         };
 
         class Supports {
@@ -858,7 +858,6 @@ class CfgFunctions
             class isWithinMarkerArea {};
             class isWithinNearestFriendlyMarker {};
             class localLog {};
-            class log {};
             class makeObjectLocal {};
             class nearestFriendlyMarker {};
             class onClientInitDone {};
