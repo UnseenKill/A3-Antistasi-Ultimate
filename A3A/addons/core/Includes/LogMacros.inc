@@ -1,5 +1,78 @@
 #ifndef A3A_LOGMACROS_INC
 #define A3A_LOGMACROS_INC
+/*
+    Author: [Håkon]
+    Description:
+        SQF log macros, includes server log macros.
+
+    ~~~~ General
+
+        Types: Error, Info, Debug, Trace
+        To log to the server prefix Server to it.
+        Error client logs logs to the server in addition to client
+
+    ~~~~ Logging Arguments
+
+        To log arguments add _n to the end, n being amount of arguments
+        maximum arguments: 8
+
+        Syntax:
+            {Type}_{N arguments}({Format}, {Arg1}...);
+
+        Example:
+            Info_2("%1 did something with %2", player, _car);
+
+    ~~~~ Log output format
+
+        Log output: "{Time UTC} | {Prefix} | {Log level} | File: {filename} | {Message}"
+        To server: "{Time UTC} | {Prefix} | {Log level} | File: {filename} | {Message} | Client {Player} [clientOwner]"
+
+    ~~~~ Logging requirements
+        ________________________________________________________
+        | Logging Type    | Log Level | Only in A3 Debug mode   |
+        | Error           | 1         | false                   |
+        | Info            | 2         | false                   |
+        | Debug           | 3         | false                   |
+        | Trace           | 3         | true                    |
+        | Verbose         | 4         | false                   |
+        |_________________|___________|_________________________|
+
+    ~~~~ Warning
+
+        Array defines and strings will have there commas striped in macro calls.
+        i.e. this Info("Don't, wait until i get there to hang him"); becomes "Don't wait until i get there to hang him"
+        and Info(["some","elements"]); would fail to log
+
+    Scope: Any
+    Environment: Any
+    Public: Yes
+
+    License: MIT License
+*/
+    #define _LOG_prefix "Antistasi"
+    #define _LOG_newLineIndicator ">>> "
+    #define _LOG_newLine (endl + _LOG_newLineIndicator)
+
+//line limit handler
+    #define _LOG_breakUpLogLine(LOG_LINE) ([LOG_LINE] call FUNCMAIN(breakLogLine))
+
+//Log standard format
+    #define _LOG_STANDARD_FORMAT(LEVEL, MESSAGE) ( (systemTimeUTC call A3A_fnc_systemTime_format_S) + " | " + _LOG_prefix + " | "+ LEVEL \
++ " | File: " + ( if (isNil "_fnc_scriptName") then {__FILE_NAME__} else {_fnc_scriptName} ) \
++ " | " + MESSAGE + ( if (!isNil "_fnc_scriptNameParent" && {_fnc_scriptNameParent isNotEqualTo _fnc_scriptName}) then { " | Called By: " + _fnc_scriptNameParent} else {""} ) )
+    #define _LOG_STANDARD_FORMAT_FILELINE(LEVEL,MESSAGE,LOGFILE,LOGLINE) format['%1 | %2 | %3 | File: %4:%5 | %6', \
+    systemTimeUTC call A3A_fnc_systemTime_format_S, _LOG_prefix, LEVEL, LOGFILE, LOGLINE, MESSAGE]
+
+    #define _LOG_Message(LEVEL,MESSAGE) private _LOG_logLine = _LOG_STANDARD_FORMAT(LEVEL,MESSAGE); {diag_log text _x} forEach _LOG_breakUpLogLine(_LOG_logLine);
+    #define _LOG_Message_FileLine(LEVEL,MESSAGE,LOGFILE,LOGLINE) if (2 < RETDEF(LogLevel,4)) then { \
+    private _LOG_logLine = _LOG_STANDARD_FORMAT_FILELINE(LEVEL,MESSAGE,LOGFILE,LOGLINE); \
+    {diag_log text _x} forEach _LOG_breakUpLogLine(_LOG_logLine); \
+}
+    #define _LOG_ServerMessage(LEVEL,MESSAGE) \
+if (isServer) then { _LOG_Message(LEVEL,MESSAGE) } else { \
+private _LOG_LogLine = _LOG_STANDARD_FORMAT(LEVEL,MESSAGE) + format [" | Client: %1 [%2]", player, clientOwner]; \
+_LOG_breakUpLogLine(_LOG_logLine) remoteExec ["A3A_fnc_localLog", 2]; \
+};
     #include "script_macros_logging.hpp"
 
     // Retained macros for backwards compatibility
