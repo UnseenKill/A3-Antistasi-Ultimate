@@ -3213,7 +3213,7 @@ class Params
         texts[] = {};
         default = 0;
     };
-    class LogLevel: DevelopmentParams
+    class GVAR(LogLevel): DevelopmentParams
     {
         title = "$STR_params_LogLevel";
         tooltip = "$STR_params_LogLevel_desc";

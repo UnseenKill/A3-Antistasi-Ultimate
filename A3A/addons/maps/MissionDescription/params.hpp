@@ -15,7 +15,7 @@ class Params
         };
         default = -1;
     };
-    class LogLevel
+    class EGVAR(core,LogLevel)
     {
         title = "$STR_antistasi_mission_info_journal_LogLevel_name";
         values[] = {1,2,3,4};

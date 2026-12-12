@@ -1,8 +1,10 @@
 #include "..\..\script_component.hpp"
 FIX_LINE_NUMBERS()
 
-//Define and publish logLevel first thing, so we can start logging appropriately.
-logLevel = "LogLevel" call BIS_fnc_getParamValue; publicVariable "logLevel"; //Sets a log level for feedback, 1=Errors, 2=Information, 3=DEBUG
+//Define and publish log level first thing, so we can start logging appropriately.
+//Sets a log level for feedback, 1=Errors, 2=Information, 3=DEBUG, 4=Verbose
+GVAR(LogLevel) = QGVAR(LogLevel) call BIS_fnc_getParamValue;
+publicVariable QGVAR(LogLevel); 
 
 
 Info("Server init started");
@@ -350,7 +352,7 @@ savingServer = false;           // enable saving
 
 //Enable performance logging
 [] spawn {
-    private _logPeriod = [30, 10] select (logLevel == 3);
+    private _logPeriod = [30, 10] select (GVAR(LogLevel) == 3);
     while {true} do
     {
         //Sleep if no player is online

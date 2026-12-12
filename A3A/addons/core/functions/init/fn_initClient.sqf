@@ -1,9 +1,9 @@
 #include "..\..\script_component.hpp"
 FIX_LINE_NUMBERS()
 
-//Make sure logLevel is always initialised.
+//Make sure log level is always initialised.
 //This should be overridden by the server, as appropriate. Hence the nil check.
-if (isNil "logLevel") then { logLevel = 2 };
+if (isNil QGVAR(LogLevel)) then { GVAR(LogLevel) = 2 };
 
 Info("initClient started");
 A3A_clientVersion = QUOTE(VERSION);
