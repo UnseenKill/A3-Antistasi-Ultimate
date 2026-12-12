@@ -4,7 +4,7 @@
 // Redefine CBA's logging macros to use line break up and send errors to server
 #undef LOG_SYS_FORMAT
 #define LOG_SYS_FORMAT(LEVEL,MESSAGE) format[ \
-    '[%1] (%2) %3: %4 | Antistasi | %3 | File: %5 | %6', \
+    '[%1] (%2) %4 | Antistasi | %3 | File: %5 | %6', \
     toUpper 'PREFIX', 'COMPONENT', LEVEL, \
     systemTimeUTC call A3A_fnc_systemTime_format_S, \
     if (isNil "_fnc_scriptNameParent" || { _fnc_scriptNameParent isEqualTo _fnc_scriptName }) then[{ \
