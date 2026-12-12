@@ -28,7 +28,6 @@ A3A_hasIFA = false;
 //IFA Detection
 if (isClass (configFile >> "CfgPatches" >> "LIB_core")) then {
     A3A_hasIFA = true;
-    [2,"Iront Front Detected.",_fnc_scriptName] call A3A_fnc_log;
 };
 
 _isControl = isOnRoad _positionX;
