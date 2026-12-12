@@ -54,25 +54,11 @@
 #define _LOG_newLine (endl + _LOG_newLineIndicator)
 
 //line limit handler
-#define _LOG_breakUpLogLine(LOG_LINE) call { \
-    if (count LOG_LINE < 1020) exitWith {[LOG_LINE]}; \
-    private _LOG_remLine = LOG_LINE; \
-    private _LOG_outputArray = []; \
-    while { count _LOG_remLine >= 1020 } do \
-    { \
-        private _LOG_cutPoint = _LOG_remLine find [" ", 980]; \
-        if (_LOG_cutPoint == -1 or _LOG_cutPoint > 1020) then { _LOG_cutPoint = _LOG_remLine find [",", 980] }; \
-        if (_LOG_cutPoint == -1 or _LOG_cutPoint > 1020) then { _LOG_cutPoint = 1020 }; \
-        _LOG_outputArray pushBack (_LOG_remLine select [0, _LOG_cutPoint+1]); \
-        _LOG_remLine = _LOG_newLineIndicator + (_LOG_remLine select [_LOG_cutPoint+1]); \
-    }; \
-    _LOG_outputArray pushBack _LOG_remLine; \
-    _LOG_outputArray \
-}
+#define _LOG_breakUpLogLine(LOG_LINE) ([LOG_LINE] call FUNCMAIN(breakLogLine))
 
 //Log standard format
 #define _LOG_STANDARD_FORMAT(LEVEL, MESSAGE) ( (systemTimeUTC call A3A_fnc_systemTime_format_S) + " | " + _LOG_prefix + " | "+ LEVEL \
-+ " | File: " + ( if (isNil "_fnc_scriptName") then {__FILE__ select [count __FILE__-(reverse __FILE__ find '\'), 1e6]} else {_fnc_scriptName} ) \
++ " | File: " + ( if (isNil "_fnc_scriptName") then {__FILE_NAME__} else {_fnc_scriptName} ) \
 + " | " + MESSAGE + ( if (!isNil "_fnc_scriptNameParent" && {_fnc_scriptNameParent isNotEqualTo _fnc_scriptName}) then { " | Called By: " + _fnc_scriptNameParent} else {""} ) )
 #define _LOG_STANDARD_FORMAT_FILELINE(LEVEL,MESSAGE,LOGFILE,LOGLINE) format['%1 | %2 | %3 | File: %4:%5 | %6', \
     systemTimeUTC call A3A_fnc_systemTime_format_S, _LOG_prefix, LEVEL, LOGFILE, LOGLINE, MESSAGE]
@@ -88,66 +74,103 @@ private _LOG_LogLine = _LOG_STANDARD_FORMAT(LEVEL,MESSAGE) + format [" | Client:
 _LOG_breakUpLogLine(_LOG_logLine) remoteExec ["A3A_fnc_localLog", 2]; \
 };
 
-#define Error(Message) if (0 < RETDEF(LogLevel,4)) then { _LOG_Message("Error",Message); if !(isServer) then {_LOG_ServerMessage("Error",Message)} }
-#define Error_1(Message,A) if (0 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A]; _LOG_Message("Error",_msg); if !(isServer) then {_LOG_ServerMessage("Error",_msg)} }
-#define Error_2(Message,A,B) if (0 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B]; _LOG_Message("Error",_msg); if !(isServer) then {_LOG_ServerMessage("Error",_msg)} }
-#define Error_3(Message,A,B,C) if (0 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C]; _LOG_Message("Error",_msg); if !(isServer) then {_LOG_ServerMessage("Error",_msg)} }
-#define Error_4(Message,A,B,C,D) if (0 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D]; _LOG_Message("Error",_msg); if !(isServer) then {_LOG_ServerMessage("Error",_msg)} }
-#define Error_5(Message, A,B,C,D,E) if (0 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E]; _LOG_Message("Error",_msg); if !(isServer) then {_LOG_ServerMessage("Error",_msg)} }
-#define Error_6(Message, A,B,C,D,E,F) if (0 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F]; _LOG_Message("Error",_msg); if !(isServer) then {_LOG_ServerMessage("Error",_msg)} }
-#define Error_7(Message, A,B,C,D,E,F,G) if (0 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F,G]; _LOG_Message("Error",_msg); if !(isServer) then {_LOG_ServerMessage("Error",_msg)} }
-#define Error_8(Message, A,B,C,D,E,F,G,H) if (0 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F,G,H]; _LOG_Message("Error",_msg); if !(isServer) then {_LOG_ServerMessage("Error",_msg)} }
+// Redefine CBA's logging macros to use line break up and send errors to server
+#undef LOG_SYS_FORMAT
+#define LOG_SYS_FORMAT(LEVEL,MESSAGE) format[ \
+    '[%1] (%2) %3: %4 | Antistasi | %3 | File: %5 | %6', \
+    toUpper 'PREFIX', 'COMPONENT', LEVEL, \
+    systemTimeUTC call A3A_fnc_systemTime_format_S, \
+    if (isNil "_fnc_scriptNameParent" || { _fnc_scriptNameParent isEqualTo _fnc_scriptName }) then[{ \
+        RETDEF(_fnc_scriptName,__FILE_NAME__); \
+    }, { \
+        format["%1 (called by %2)", RETDEF(_fnc_scriptName,__FILE_NAME__), _fnc_scriptNameParent]; \
+    }], \
+    MESSAGE \
+]
 
-#define Warning(Message) if (0 < RETDEF(LogLevel,4)) then { _LOG_Message("Warning",Message); if !(isServer) then {_LOG_ServerMessage("Warning",Message)} }
-#define Warning_1(Message,A) if (0 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A]; _LOG_Message("Warning",_msg); if !(isServer) then {_LOG_ServerMessage("Warning",_msg)} }
-#define Warning_2(Message,A,B) if (0 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B]; _LOG_Message("Warning",_msg); if !(isServer) then {_LOG_ServerMessage("Warning",_msg)} }
-#define Warning_3(Message, A,B,C) if (0 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C]; _LOG_Message("Warning",_msg); if !(isServer) then {_LOG_ServerMessage("Warning",_msg)} }
-#define Warning_4(Message, A,B,C,D) if (0 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D]; _LOG_Message("Warning",_msg); if !(isServer) then {_LOG_ServerMessage("Warning",_msg)} }
-#define Warning_5(Message, A,B,C,D,E) if (0 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E]; _LOG_Message("Warning",_msg); if !(isServer) then {_LOG_ServerMessage("Warning",_msg)} }
-#define Warning_6(Message, A,B,C,D,E,F) if (0 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F]; _LOG_Message("Warning",_msg); if !(isServer) then {_LOG_ServerMessage("Warning",_msg)} }
-#define Warning_7(Message, A,B,C,D,E,F,G) if (0 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F,G]; _LOG_Message("Warning",_msg); if !(isServer) then {_LOG_ServerMessage("Warning",_msg)} }
-#define Warning_8(Message, A,B,C,D,E,F,G,H) if (0 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F,G,H]; _LOG_Message("Warning",_msg); if !(isServer) then {_LOG_ServerMessage("Warning",_msg)} }
+#undef LOG_SYS
+#ifdef DEBUG_SYNCHRONOUS
+    #define LOG_SYS(LEVEL,MESSAGE) call { \
+        private _a3u_log_lines = [LOG_SYS_FORMAT(LEVEL,MESSAGE)] call FUNCMAIN(breakLogLine); \
+        _a3u_log_lines apply { diag_log text _x }; \
+        if (!isServer && (LEVEL) in ["ERROR","WARNING"]) then { _a3u_log_lines remoteExecCall["A3A_fnc_localLog", 2] }; \
+    }
+#else
+    #define LOG_SYS(LEVEL,MESSAGE) call { \
+        private _a3u_log_lines = [LOG_SYS_FORMAT(LEVEL,MESSAGE)] call FUNCMAIN(breakLogLine); \
+        _a3u_log_lines apply { _x call CBA_fnc_log }; \
+        if (!isServer && (LEVEL) in ["ERROR","WARNING"]) then { _a3u_log_lines remoteExecCall["CBA_fnc_log", 2] }; \
+    }
+#endif
 
-#define Info(Message) if (1 < RETDEF(LogLevel,4)) then { _LOG_Message("Info",Message) }
-#define Info_1(Message,A) if (1 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A]; _LOG_Message("Info",_msg) };
-#define Info_2(Message,A,B) if (1 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B]; _LOG_Message("Info",_msg) }
-#define Info_3(Message,A,B,C) if (1 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C]; _LOG_Message("Info",_msg) }
-#define Info_4(Message,A,B,C,D) if (1 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D]; _LOG_Message("Info",_msg) }
-#define Info_5(Message,A,B,C,D,E) if (1 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E]; _LOG_Message("Info",_msg) }
-#define Info_6(Message,A,B,C,D,E,F) if (1 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F]; _LOG_Message("Info",_msg) }
-#define Info_7(Message, A,B,C,D,E,F,G) if (1 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F,G]; _LOG_Message("Info",_msg) }
-#define Info_8(Message, A,B,C,D,E,F,G,H) if (1 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F,G,H]; _LOG_Message("Info",_msg) }
+#undef INFO
+#define INFO(MESSAGE) if (EGVAR(core,LogLevel) >= 1) then { LOG_SYS('INFO',MESSAGE) }
+#undef LOG
+#define LOG(MESSAGE) if (EGVAR(core,LogLevel) >= 3) then { LOG_SYS('LOG',MESSAGE) }
+// </CBA>
 
-#define Debug(Message) if (2 < RETDEF(LogLevel,4)) then { _LOG_Message("Debug",Message) }
-#define Debug_1(Message,A) if (2 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A]; _LOG_Message("Debug",_msg) }
-#define Debug_2(Message,A,B) if (2 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B]; _LOG_Message("Debug",_msg) }
-#define Debug_3(Message,A,B,C) if (2 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C]; _LOG_Message("Debug",_msg) }
-#define Debug_4(Message,A,B,C,D) if (2 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D]; _LOG_Message("Debug",_msg) }
-#define Debug_5(Message,A,B,C,D,E) if (2 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E]; _LOG_Message("Debug",_msg) }
-#define Debug_6(Message, A,B,C,D,E,F) if (2 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F]; _LOG_Message("Debug",_msg) }
-#define Debug_7(Message,A,B,C,D,E,F,G) if (2 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F,G]; _LOG_Message("Debug",_msg) }
-#define Debug_8(Message,A,B,C,D,E,F,G,H) if (2 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F,G,H]; _LOG_Message("Debug",_msg) }
+#define Error(Message) ERROR(Message)
+#define Error_1(Message,A) ERROR_1(Message,A)
+#define Error_2(Message,A,B) ERROR_2(Message,A,B)
+#define Error_3(Message,A,B,C) ERROR_3(Message,A,B,C)
+#define Error_4(Message,A,B,C,D) ERROR_4(Message,A,B,C,D)
+#define Error_5(Message,A,B,C,D,E) ERROR_5(Message,A,B,C,D,E)
+#define Error_6(Message,A,B,C,D,E,F) ERROR_6(Message,A,B,C,D,E,F)
+#define Error_7(Message,A,B,C,D,E,F,G) ERROR_7(Message,A,B,C,D,E,F,G)
+#define Error_8(Message,A,B,C,D,E,F,G,H) ERROR_8(Message,A,B,C,D,E,F,G,H)
 
-#define Verbose(Message) if (3 < RETDEF(LogLevel,4)) then { _LOG_Message("Verbose",Message) }
-#define Verbose_1(Message,A) if (3 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A]; _LOG_Message("Verbose",_msg) }
-#define Verbose_2(Message,A,B) if (3 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B]; _LOG_Message("Verbose",_msg) }
-#define Verbose_3(Message,A,B,C) if (3 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C]; _LOG_Message("Verbose",_msg) }
-#define Verbose_4(Message,A,B,C,D) if (3 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D]; _LOG_Message("Verbose",_msg) }
-#define Verbose_5(Message, A,B,C,D,E) if (3 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E]; _LOG_Message("Verbose",_msg) }
-#define Verbose_6(Message, A,B,C,D,E,F) if (3 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F]; _LOG_Message("Verbose",_msg) }
-#define Verbose_7(Message, A,B,C,D,E,F,G) if (3 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F,G]; _LOG_Message("Verbose",_msg) }
-#define Verbose_8(Message, A,B,C,D,E,F,G,H) if (3 < RETDEF(LogLevel,4)) then { private _msg = format [Message,A,B,C,D,E,F,G,H]; _LOG_Message("Verbose",_msg) }
+#define Warning(Message) WARNING(Message)
+#define Warning_1(Message,A) WARNING_1(Message,A)
+#define Warning_2(Message,A,B) WARNING_2(Message,A,B)
+#define Warning_3(Message,A,B,C) WARNING_3(Message,A,B,C)
+#define Warning_4(Message,A,B,C,D) WARNING_4(Message,A,B,C,D)
+#define Warning_5(Message,A,B,C,D,E) WARNING_5(Message,A,B,C,D,E)
+#define Warning_6(Message,A,B,C,D,E,F) WARNING_6(Message,A,B,C,D,E,F)
+#define Warning_7(Message,A,B,C,D,E,F,G) WARNING_7(Message,A,B,C,D,E,F,G)
+#define Warning_8(Message,A,B,C,D,E,F,G,H) WARNING_8(Message,A,B,C,D,E,F,G,H)
+
+#define Info(Message) INFO(Message)
+#define Info_1(Message,A) INFO_1(Message,A)
+#define Info_2(Message,A,B) INFO_2(Message,A,B)
+#define Info_3(Message,A,B,C) INFO_3(Message,A,B,C)
+#define Info_4(Message,A,B,C,D) INFO_4(Message,A,B,C,D)
+#define Info_5(Message,A,B,C,D,E) INFO_5(Message,A,B,C,D,E)
+#define Info_6(Message,A,B,C,D,E,F) INFO_6(Message,A,B,C,D,E,F)
+#define Info_7(Message,A,B,C,D,E,F,G) INFO_7(Message,A,B,C,D,E,F,G)
+#define Info_8(Message,A,B,C,D,E,F,G,H) INFO_8(Message,A,B,C,D,E,F,G,H)
+
+#define Debug(Message) LOG(Message)
+#define Debug_1(Message,A) LOG_1(Message,A)
+#define Debug_2(Message,A,B) LOG_2(Message,A,B)
+#define Debug_3(Message,A,B,C) LOG_3(Message,A,B,C)
+#define Debug_4(Message,A,B,C,D) LOG_4(Message,A,B,C,D)
+#define Debug_5(Message,A,B,C,D,E) LOG_5(Message,A,B,C,D,E)
+#define Debug_6(Message,A,B,C,D,E,F) LOG_6(Message,A,B,C,D,E,F)
+#define Debug_7(Message,A,B,C,D,E,F,G) LOG_7(Message,A,B,C,D,E,F,G)
+#define Debug_8(Message,A,B,C,D,E,F,G,H) LOG_8(Message,A,B,C,D,E,F,G,H)
+
+#define Verbose(Message) LOG(Message)
+#define Verbose_1(Message,A) LOG_1(Message,A)
+#define Verbose_2(Message,A,B) LOG_2(Message,A,B)
+#define Verbose_3(Message,A,B,C) LOG_3(Message,A,B,C)
+#define Verbose_4(Message,A,B,C,D) LOG_4(Message,A,B,C,D)
+#define Verbose_5(Message,A,B,C,D,E) LOG_5(Message,A,B,C,D,E)
+#define Verbose_6(Message,A,B,C,D,E,F) LOG_6(Message,A,B,C,D,E,F)  
+#define Verbose_7(Message,A,B,C,D,E,F,G) LOG_7(Message,A,B,C,D,E,F,G)
+#define Verbose_8(Message,A,B,C,D,E,F,G,H) LOG_8(Message,A,B,C,D,E,F,G,H)
 
 #ifdef __A3_DEBUG__
-    #define Trace(MESSAGE) _LOG_Message_FileLine("Trace",MESSAGE,__FILE__,__LINE__)
-    #define Trace_1(MESSAGE,A) _LOG_Message_FileLine("Trace",PFORMAT_1(MESSAGE,A),__FILE__,__LINE__)
-    #define Trace_2(MESSAGE,A,B) _LOG_Message_FileLine("Trace",PFORMAT_2(MESSAGE,A,B),__FILE__,__LINE__)
-    #define Trace_3(MESSAGE,A,B,C) _LOG_Message_FileLine("Trace",PFORMAT_3(MESSAGE,A,B,C),__FILE__,__LINE__)
-    #define Trace_4(MESSAGE,A,B,C,D) _LOG_Message_FileLine("Trace",PFORMAT_4(MESSAGE,A,B,C,D),__FILE__,__LINE__)
-    #define Trace_5(MESSAGE,A,B,C,D,E) _LOG_Message_FileLine("Trace",PFORMAT_5(MESSAGE,A,B,C,D,E),__FILE__,__LINE__)
-    #define Trace_6(MESSAGE,A,B,C,D,E,F) _LOG_Message_FileLine("Trace",PFORMAT_6(MESSAGE,A,B,C,D,E,F),__FILE__,__LINE__)
-    #define Trace_7(MESSAGE,A,B,C,D,E,F,G) _LOG_Message_FileLine("Trace",PFORMAT_7(MESSAGE,A,B,C,D,E,F,G),__FILE__,__LINE__)
-    #define Trace_8(MESSAGE,A,B,C,D,E,F,G,H) _LOG_Message_FileLine("Trace",PFORMAT_8(MESSAGE,A,B,C,D,E,F,G,H),__FILE__,__LINE__)
+    // Special case for our retarded addon
+    #define Trace(MESSAGE) LOG(MESSAGE)
+    // CBA macros follow
+    #define Trace_1(MESSAGE,A) TRACE_1(MESSAGE,A)
+    #define Trace_2(MESSAGE,A,B) TRACE_2(MESSAGE,A,B)
+    #define Trace_3(MESSAGE,A,B,C) TRACE_3(MESSAGE,A,B,C)
+    #define Trace_4(MESSAGE,A,B,C,D) TRACE_4(MESSAGE,A,B,C,D)
+    #define Trace_5(MESSAGE,A,B,C,D,E) TRACE_5(MESSAGE,A,B,C,D,E)
+    #define Trace_6(MESSAGE,A,B,C,D,E,F) TRACE_6(MESSAGE,A,B,C,D,E,F)
+    #define Trace_7(MESSAGE,A,B,C,D,E,F,G) TRACE_7(MESSAGE,A,B,C,D,E,F,G)
+    #define Trace_8(MESSAGE,A,B,C,D,E,F,G,H) TRACE_8(MESSAGE,A,B,C,D,E,F,G,H)
 #else
     #define Trace(Message)
     #define Trace_1(Message,A)

@@ -841,6 +841,7 @@ class CfgFunctions
             class attachLight {};
             class attachLightFromConfig {};
             class basicBackpack {};
+            class breakLogLine {};
             class classNameToModel {};
             class countAttachedObjects {};
             class createDataObject {};
