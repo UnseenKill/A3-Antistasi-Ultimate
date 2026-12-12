@@ -160,7 +160,7 @@ _LOG_breakUpLogLine(_LOG_logLine) remoteExec ["A3A_fnc_localLog", 2]; \
 #define Verbose_3(Message,A,B,C) LOG_3(Message,A,B,C)
 #define Verbose_4(Message,A,B,C,D) LOG_4(Message,A,B,C,D)
 #define Verbose_5(Message,A,B,C,D,E) LOG_5(Message,A,B,C,D,E)
-#define Verbose_6(Message,A,B,C,D,E,F) LOG_6(Message,A,B,C,D,E,F)  
+#define Verbose_6(Message,A,B,C,D,E,F) LOG_6(Message,A,B,C,D,E,F)
 #define Verbose_7(Message,A,B,C,D,E,F,G) LOG_7(Message,A,B,C,D,E,F,G)
 #define Verbose_8(Message,A,B,C,D,E,F,G,H) LOG_8(Message,A,B,C,D,E,F,G,H)
 
