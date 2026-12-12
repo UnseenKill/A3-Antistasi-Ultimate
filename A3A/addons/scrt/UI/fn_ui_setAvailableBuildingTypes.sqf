@@ -30,7 +30,7 @@ switch(_constructionType) do {
         _shopLookupArray = ["Land_HelipadCircle_F", "Land_HelipadSquare_F", "Land_u_Addon_01_V1_F"];
     };
     default { 
-        Error_1("Bad Construction Type - %1 ", _constructionType);
+        Error_1("Bad Construction Type - %1 ",_constructionType);
     };
 };
 
