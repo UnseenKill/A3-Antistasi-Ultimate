@@ -130,7 +130,12 @@ _LOG_breakUpLogLine(_LOG_logLine) remoteExec ["A3A_fnc_localLog", 2]; \
 #define Warning_8(Message,A,B,C,D,E,F,G,H) WARNING_8(Message,A,B,C,D,E,F,G,H)
 
 #define Info(Message) INFO(Message)
-#define Info_1(Message,A) INFO_1(Message,A)
+// This fucking piece of GARBAGE
+#ifndef NO_GARAGE_EXCEPTION
+    #define Info_1(Message,A) INFO_1(Message,A);
+#else
+    #define Info_1(Message,A) INFO_1(Message,A)
+#endif
 #define Info_2(Message,A,B) INFO_2(Message,A,B)
 #define Info_3(Message,A,B,C) INFO_3(Message,A,B,C)
 #define Info_4(Message,A,B,C,D) INFO_4(Message,A,B,C,D)
