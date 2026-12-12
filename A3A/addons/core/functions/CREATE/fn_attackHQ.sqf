@@ -83,13 +83,13 @@ while {true} do
 {
     private _curSoldiers = { !fleeing _x and _x call A3A_fnc_canFight } count _soldiers;
     if (_curSoldiers < count _soldiers * 0.33) exitWith {
-        ServerInfo("HQ attack has been defeated, starting retreat");
+        Info("HQ attack has been defeated, starting retreat");
     };
     if (time > _timeOut) exitWith {
-        ServerInfo("HQ attack timed out, starting retreat");
+        Info("HQ attack timed out, starting retreat");
     };
     if (!alive _origPetros) exitWith {
-        ServerInfo("HQ attack succeeded in killing petros, starting retreat");
+        Info("HQ attack succeeded in killing petros, starting retreat");
     };
     sleep 30;
 };

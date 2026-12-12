@@ -25,7 +25,7 @@ params ["_flagX","_caller","_actionID","_argument"];
 
 if (_caller isNotEqualTo player) exitWith {
     // These can only get called if someone updates the functionality and forgets to update this.
-    ServerError("Flag action mrkWIN must be locally called");
+    Error("Flag action mrkWIN must be locally called");
 };
 
 private _markerX = [airportsX + resourcesX + factories + outposts + seaports + milbases, getPosATL _flagX] call BIS_fnc_nearestPosition;
@@ -40,7 +40,7 @@ private _outpostGridSquare = mapGridPosition _markerPos;
 
 if (sidesX getVariable [_markerX,sideUnknown] == teamPlayer) exitWith {};
 
-if !(player call A3A_fnc_canFight) exitWith { ServerError("Action somehow used by dead or unconscious player?") };
+if !(player call A3A_fnc_canFight) exitWith { Error("Action somehow used by dead or unconscious player?") };
 if (captive player) exitWith {[localize "STR_A3A_Base_mrkWin_header", localize "STR_A3A_Base_mrkWin_noundercover"] call SCRT_fnc_misc_deniedHint;};
 if ((_markerX in airportsX) and {tierWar < 3}) exitWith {[localize "STR_A3A_Base_mrkWin_header", localize "STR_A3A_Base_mrkWin_noairpwl3"] call SCRT_fnc_misc_deniedHint;};
 if ((_markerX in milbases) and {tierWar < 3}) exitWith {[localize "STR_A3A_Base_mrkWin_header", localize "STR_A3A_Base_mrkWin_nomilwl3"] call SCRT_fnc_misc_deniedHint;};
@@ -58,7 +58,7 @@ if(_flagCaptureETA > serverTime) exitWith
 _flagX setVariable ["A3A_flagCaptureETA", serverTime + 10, true];
 
 
-ServerInfo_3("Outpost at %1 (%2): Flag capture initiated by %3",_outpostGridSquare,_markerX,str player);
+Info_3("Outpost at %1 (%2): Flag capture initiated by %3",_outpostGridSquare,_markerX,str player);
 
 private _friendliesInArea = [];
 private _counts = [_markerX, A3A_diameterExtendedCaptureArea, {
@@ -70,7 +70,7 @@ private _enemyValue = (_counts get Occupants) + (_counts get Invaders);
 
 if (_enemyValue > 2*_rebelValue) exitWith
 {
-    ServerInfo_4("Outpost at %1 (%2): Flag capture cancelled due to enemy value (%3) greater than 2*rebel value (%4)",_outpostGridSquare,_markerX,_enemyValue,_rebelValue);
+    Info_4("Outpost at %1 (%2): Flag capture cancelled due to enemy value (%3) greater than 2*rebel value (%4)",_outpostGridSquare,_markerX,_enemyValue,_rebelValue);
     [localize "STR_A3A_Base_mrkWin_header", localize "STR_A3A_Base_mrkWin_nearenemy"] call SCRT_fnc_misc_deniedHint;
 };
 
@@ -96,7 +96,7 @@ player setUserActionText [_cancelActionID, localize "STR_A3A_Base_mrkWin_abort",
 sleep 8;
 
 if (_cancellationToken #0) exitWith {
-    ServerInfo_3("Outpost at %1 (%2): Flag capture aborted by %3",_outpostGridSquare,_markerX,str player);
+    Info_3("Outpost at %1 (%2): Flag capture aborted by %3",_outpostGridSquare,_markerX,str player);
 };
 A3A_isPlayerCapturingFlag = nil;
 player removeAction _cancelActionID;
@@ -117,5 +117,5 @@ _friendliesInArea apply {
     };
 };
 
-ServerInfo_3("Outpost at %1 (%2): Flag capture completed by %3",_outpostGridSquare,_markerX,str player);
+Info_3("Outpost at %1 (%2): Flag capture completed by %3",_outpostGridSquare,_markerX,str player);
 [teamPlayer,_markerX] remoteExec ["A3A_fnc_markerChange",2];

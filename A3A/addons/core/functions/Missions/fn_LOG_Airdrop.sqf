@@ -321,7 +321,6 @@ switch(true) do {
     };
     case (dateToNumber date > _dateLimitNum): {
         Info("Fail, mission Expired.");
-        [2, "Fail, mission Expired.", "fn_LOG_Airdrop", true] call A3A_fnc_log;
         [_taskId, "LOG", "FAILED"] call A3A_fnc_taskSetState;
         [-25,theBoss] call A3A_fnc_addScorePlayer;
     }; 

@@ -82,16 +82,16 @@ _radioMan setVariable ["timeToCall", nil];
 
 {_radioMan enableAI _x} forEach ["ANIM","AUTOTARGET","FSM","MOVE","TARGET"];
 
-ServerDebug_4("Radioman of %1 (side %2) is starting to request support against %3 (type %4)",_group,_side,_target,typeOf _target);
+Debug_4("Radioman of %1 (side %2) is starting to request support against %3 (type %4)",_group,_side,_target,typeOf _target);
 
 if(_radioMan getVariable ["callSuccess",true]) then {
     // why here? Are we intercepting the radio traffic?
     private _revealed = [getPosATL _radioMan, side _group] call A3A_fnc_calculateSupportCallReveal;
     //Starting the support
-    ServerDebug_2("%1 managed to request support, reveal value is %2",_group,_revealed);
+    Debug_2("%1 managed to request support, reveal value is %2",_group,_revealed);
     [_side, _target, getPosATL _radioMan, _group knowsAbout _target, _revealed] remoteExec ["A3A_fnc_requestSupport", 2];
 } else {
     //Support call failed, reset cooldown
-    ServerDebug_1("%1 failed to request support as the leader is dead or down",_group);
+    Debug_1("%1 failed to request support as the leader is dead or down",_group);
     _group setVariable ["A3A_canCallSupportAt", nil];
 };

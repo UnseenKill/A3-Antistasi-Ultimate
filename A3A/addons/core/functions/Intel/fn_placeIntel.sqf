@@ -13,7 +13,7 @@ FIX_LINE_NUMBERS()
 #pragma hemtt ignore_variables ["_thisScript"]
 
 private _intelSize = ["medium", "large"] select (_isLarge);
-ServerDebug_2("Spawning %2 intel on marker %1",_marker,_intelSize);
+Debug_2("Spawning %2 intel on marker %1",_marker,_intelSize);
 
 //Catch invalid cases
 if(!(_marker in airportsX || {_marker in outposts || {_marker in milbases}})) exitWith
@@ -55,7 +55,7 @@ private _searchArray = _listvnslum
 private _allBuildings = nearestObjects [getMarkerPos _marker, _searchArray, _radius, true];
 
 if(_allBuildings isEqualTo []) exitWith {
-	ServerInfo_1("No suitable buildings found on marker %1",_marker);
+	Info_1("No suitable buildings found on marker %1",_marker);
 };
 
 private _building = selectRandom _allBuildings;
@@ -129,7 +129,7 @@ if (_isLarge && {_isComputer}) then {
 	private _isTrap = (random 100 < (20 + (4 * tierWar)));
 	if(_isTrap) then
 	{
-		ServerDebug_1("Large intel on %1 is selected as trap, spawning explosives",_marker);
+		Debug_1("Large intel on %1 is selected as trap, spawning explosives",_marker);
 		private _bomb = "DemoCharge_F" createVehicle [0,0,0];
 		_bomb setVectorDirAndUp [(vectorDir _intel), [0,0,-1]];
 		_bomb setPosWorld ((getPosWorld _intel) vectorAdd [0,0,-0.2]);

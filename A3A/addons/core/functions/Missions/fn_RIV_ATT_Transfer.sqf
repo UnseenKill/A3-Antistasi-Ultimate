@@ -80,7 +80,7 @@ _route = _route apply { _x select 0 };			// reduce to position array
 if (_route isEqualTo []) then { _route = [_posOrigin, _posDest] };
 private _fnc_spawnConvoyVehicle = {
     params ["_vehType", "_markName"];//,""
-    ServerDebug_1("Spawning vehicle type %1",_vehType);
+    Debug_1("Spawning vehicle type %1",_vehType);
     // Find location down route
     _pathState = [_route, [20, 0] select (_pathState isEqualTo []), _pathState] call A3A_fnc_findPosOnRoute;
     while {true} do {

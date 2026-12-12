@@ -224,7 +224,7 @@ if ((_vip distance2D _posDest > _sizeFail) || !([_vip] call A3A_fnc_canFight)) e
 
 [1, _side, "QRFLAND", getPosATL player, 300] call A3A_fnc_showInterceptedSetupCall;
 
-ServerInfo_3("Launching %1 Battle Against %2 from %3",_side,_mrkDest,_mrkOrigin);
+Info_3("Launching %1 Battle Against %2 from %3",_side,_mrkDest,_mrkOrigin);
 
 bigAttackInProgress = true; publicVariable "bigAttackInProgress";
 

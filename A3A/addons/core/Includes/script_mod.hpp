@@ -50,5 +50,6 @@
 #endif // __A3_DEBUG__
 
 #include "script_macros.hpp"
-#include "common.inc"
-#endif
+#include "script_macros_common.hpp"
+#include "script_macros_logging.hpp"
+#endif // A3A_SCRIPT_MOD_HPP

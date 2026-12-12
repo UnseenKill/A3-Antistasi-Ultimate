@@ -1,9 +1,10 @@
 #include "..\..\script_component.hpp"
 FIX_LINE_NUMBERS()
 
-//Define and publish logLevel first thing, so we can start logging appropriately.
-logLevel = "LogLevel" call BIS_fnc_getParamValue; publicVariable "logLevel"; //Sets a log level for feedback, 1=Errors, 2=Information, 3=DEBUG
-A3A_logDebugConsole = "A3A_logDebugConsole" call BIS_fnc_getParamValue; publicVariable "A3A_logDebugConsole";
+//Define and publish log level first thing, so we can start logging appropriately.
+//Sets a log level for feedback, 1=Errors, 2=Information, 3=DEBUG, 4=Verbose
+GVAR(LogLevel) = QGVAR(LogLevel) call BIS_fnc_getParamValue;
+publicVariable QGVAR(LogLevel); 
 
 
 Info("Server init started");
@@ -351,7 +352,7 @@ savingServer = false;           // enable saving
 
 //Enable performance logging
 [] spawn {
-    private _logPeriod = [30, 10] select (logLevel == 3);
+    private _logPeriod = [30, 10] select (GVAR(LogLevel) == 3);
     while {true} do
     {
         //Sleep if no player is online
@@ -377,8 +378,7 @@ if ((isClass (configFile >> "CBA_Extended_EventHandlers")) && (
 
 
 
-if(A3A_hasZen) then 
-{
+if(A3A_hasZen) then {
     ["zen_common_createZeus", {
         [_this] spawn {
             params ["_unit"];
@@ -387,14 +387,13 @@ if(A3A_hasZen) then
             waitUntil {sleep 1; !isNull getAssignedCuratorLogic _unit};
 
             //now add the logging to the module
-            [[getAssignedCuratorLogic _unit]] remoteExecCall ["A3A_fnc_initZeusLogging",0];
+            [[getAssignedCuratorLogic _unit]] remoteExecCall ["A3A_fnc_initZeusLogging", [_unit, 2]];
             [[getAssignedCuratorLogic _unit]] remoteExecCall ["SCRT_fnc_build_initZeusPersistence", 0, true];
         };
     }] call CBA_fnc_addEventHandler;
 };
 
-if(A3A_hasACE) then 
-{
+if(A3A_hasACE) then {
     ["ace_zeus_createZeus", {
         [_this] spawn {
             params ["_unit"];
@@ -403,11 +402,13 @@ if(A3A_hasACE) then
             waitUntil {sleep 1; !isNull getAssignedCuratorLogic _unit};
 
             //now add the logging to the module
-            [[getAssignedCuratorLogic _unit]] remoteExecCall ["A3A_fnc_initZeusLogging",0];
+            [[getAssignedCuratorLogic _unit]] remoteExecCall ["A3A_fnc_initZeusLogging", [_unit, 2]];
             [[getAssignedCuratorLogic _unit]] remoteExecCall ["SCRT_fnc_build_initZeusPersistence", 0, true];
         };
     }] call CBA_fnc_addEventHandler;
 };
+
+[allCurators] call A3A_fnc_initZeusLogging;
 
 call A3U_fnc_initZones;
 

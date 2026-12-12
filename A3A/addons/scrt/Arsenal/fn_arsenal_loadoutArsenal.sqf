@@ -154,9 +154,6 @@ FIX_LINE_NUMBERS()
 	["passthrough","armor","maximumLoad","mass"],\
 	[false,false,false,false]
 
-#undef ERROR
-#define ERROR if !(_item in _disabledItems) then {_disabledItems set [count _disabledItems,_item];};
-
 #define SORT_DEFAULT 0
 #define SORT_AMOUNT 1
 #define SORT_ALPHABETICAL 2
@@ -3190,19 +3187,6 @@ switch _mode do {
 				};
 				_return = true;
 			};
-
-			// //--- Enter
-			// case (_key in [DIK_RETURN,DIK_NUMPADENTER]): {
-			// 	_ctrlTemplate = _display displayctrl IDC_RSCDISPLAYARSENAL_TEMPLATE_TEMPLATE;
-			// 	if (ctrlfade _ctrlTemplate == 0) then {
-			// 		if (BIS_fnc_arsenal_type == 0) then {
-			// 			["buttonTemplateOK",[_display]] spawn SCRT_fnc_arsenal_loadoutArsenal;
-			// 		} else {
-			// 			["buttonTemplateOK",[_display]] spawn SCRT_fnc_arsenal_loadoutArsenal;
-			// 		};
-			// 		_return = true;
-			// 	};
-			// };
 
 			//--- Prevent opening the commanding menu
 			case (_key == DIK_1);

@@ -103,8 +103,6 @@ fnc_sortPlacementMarker =
   };
 } forEach _allMarker;
 
-//DebugArray("Marker setup done, placement marker are", _placementMarker);
-
 {
     [_x select 0, _x select 1] call A3A_fnc_initSpawnPlaces;
 } forEach _placementMarker;

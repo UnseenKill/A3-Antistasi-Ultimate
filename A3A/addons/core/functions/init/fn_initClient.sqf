@@ -1,9 +1,9 @@
 #include "..\..\script_component.hpp"
 FIX_LINE_NUMBERS()
 
-//Make sure logLevel is always initialised.
+//Make sure log level is always initialised.
 //This should be overridden by the server, as appropriate. Hence the nil check.
-if (isNil "logLevel") then { logLevel = 2; A3A_logDebugConsole = 1 };
+if (isNil QGVAR(LogLevel)) then { GVAR(LogLevel) = 2 };
 
 Info("initClient started");
 A3A_clientVersion = QUOTE(VERSION);
@@ -604,8 +604,6 @@ _layer = ["statisticsX"] call bis_fnc_rscLayer;
 //Load the player's personal save.
 [] spawn A3A_fnc_createDialog_shouldLoadPersonalSave;
 
-[allCurators] remoteExecCall ["A3A_fnc_initZeusLogging",0];
-
 if (magRepack) then {
 	Info("Initializing Mag Repack...");
 	[] execVM QPATHTOFOLDER(Scripts\MagRepack\MagRepack_init_sv.sqf);
@@ -628,8 +626,7 @@ if (magRepack) then {
 };
 
 [allCurators] call SCRT_fnc_build_initZeusPersistence;
-
-[allCurators] remoteExecCall ["A3A_fnc_initZeusLogging",0];
+[allCurators] call A3A_fnc_initZeusLogging;
 
 initClientDone = true;
 Info("initClient completed");
