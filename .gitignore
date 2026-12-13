@@ -16,8 +16,6 @@ release*/
 *.png
 *.blend1
 
-# Keys
-Antistasi-Ultimate.biprivatekey
 
 # Ignore Python bytecode files and bytecode-cache folder
 __pycache__/
