@@ -11,9 +11,4 @@
 #define FactionGetTiered(FAC, VAR) (switch true do {case (tierWar < 5):{(A3A_faction_##FAC get VAR) select 0}; case (tierWar < 8 && {tierWar > 4}):{(A3A_faction_##FAC get VAR) select 1}; case (tierWar > 7):{(A3A_faction_##FAC get VAR) select 2}; default {Error("Something wrong.");""};})
 #define GetTiered(FACVAR, UNITVAR) (switch true do {case (tierWar < 5):{(FACVAR get UNITVAR) select 0}; case (tierWar < 8 && {tierWar > 4}):{(FACVAR get UNITVAR) select 1}; case (tierWar > 7):{(FACVAR get UNITVAR) select 2}; default {Error("Something wrong.");""};})
 
-/// Feature Toggles ///
-// Force new experimental UI.
-// #define UseDoomGUI
-// Enable completed sections of experimental UI.
-#define UseDoomGUIPreview
 #endif // A3A_SCRIPT_MACROS_COMMON_HPP
