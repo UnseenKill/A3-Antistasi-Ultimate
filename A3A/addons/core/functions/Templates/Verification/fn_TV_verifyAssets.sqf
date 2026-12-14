@@ -50,7 +50,7 @@ params ["_faction", "_side", "_templatePath"];
 */ 
 private _fnc_printInvalidReasons = {
     if (_invalidReasons isEqualTo []) exitWith {};
-    Error(_templatePath+" Template validation failed for:" + endl + _LOG_newLineIndicator + (_invalidReasons joinString (endl + _LOG_newLineIndicator)));
+    Error(_templatePath+" Template validation failed for:" + endl + ">>> " + (_invalidReasons joinString (endl + ">>> ")));
 };
 
 /* 
