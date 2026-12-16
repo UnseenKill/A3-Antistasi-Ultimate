@@ -49,6 +49,7 @@ if (!_finished) exitWith {
 if (!isNull _repairObj) exitWith {
     _repairObj call A3A_fnc_repairRuinedBuilding;
     [_repairObj, QGVAR(onBuildingRepaired)] call _runCallback;
+    [CBA_EVENT_SERVER_BUILDER_OBJECT_REPAIRED, [_repairObj]] call FUNCMAIN(triggerLocalEvent);
 };
 
 // Construction case, spawn the building
@@ -61,10 +62,11 @@ A3A_buildingsToSave pushBack _building; ///could move terrain smoothing here
 publicVariable "A3A_buildingsToSave";
 
 // Allowing flagpole construction is probably not a good idea due to how markerChange handles flags atm
-if (_className isEqualTo (A3A_faction_reb get "flag")) then {
+if (_buildClass isEqualTo (A3A_faction_reb get "flag")) then {
     _building setFlagTexture (A3A_faction_reb get "flagTexture");
 };
 
 [_building, QGVAR(onBuildingCompleted)] call _runCallback;
+[CBA_EVENT_SERVER_BUILDER_OBJECT_BUILT, [_building]] call FUNCMAIN(triggerLocalEvent);
 
 nil;

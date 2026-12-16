@@ -29,7 +29,7 @@ _props pushBack _tent;
 	_x setVectorUp surfaceNormal position _x;
 } forEach _props;
 
-["locationSpawned", [_markerX, "RebelWatchpost", true]] call EFUNC(Events,triggerEvent);
+[CBA_EVENT_SERVER_SPAWN_LOCATION, [_markerX, "RebelWatchpost", true]] call FUNCMAIN(triggerLocalEvent);
 
 waitUntil {
 	sleep 1; 
@@ -41,7 +41,7 @@ if ({alive _x} count units _groupX == 0) then {
 	watchpostsFIA = watchpostsFIA - [_markerX]; publicVariable "watchpostsFIA";
 	markersX = markersX - [_markerX]; publicVariable "markersX";
 	sidesX setVariable [_markerX,nil,true];
-	_nul = [5,-5,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+	_nul = [5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
 	deleteMarker _markerX;
 	["TaskFailed", ["", (localize "STR_notifiers_watchpost_lost")]] remoteExec ["BIS_fnc_showNotification", 0];
 };
@@ -57,4 +57,6 @@ deleteGroup _groupX;
 	deleteVehicle _x;
 } forEach _props;
 
-["locationSpawned", [_markerX, "RebelWatchpost", false]] call EFUNC(Events,triggerEvent);
+[CBA_EVENT_SERVER_SPAWN_LOCATION, [_markerX, "RebelWatchpost", false]] call FUNCMAIN(triggerLocalEvent);
+
+nil;
