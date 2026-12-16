@@ -18,7 +18,7 @@ private _isLand = if (_lowAir) then { true } else {						// land markers guarant
 	_mrkOrigin in _suppMarkers;
 };
 
-ServerInfo_5("Spawning PatrolReinf. Dest:%1 Orig:%2 Size:%3 Side:%4 Land:%5",_mrkDest,_mrkOrigin,_numTroops,_side,_isLand);
+Info_5("Spawning PatrolReinf. Dest:%1 Orig:%2 Size:%3 Side:%4 Land:%5",_mrkDest,_mrkOrigin,_numTroops,_side,_isLand);
 
 private _vehicleType = if (_isLand) then {
 	selectRandom (_faction get "vehiclesTrucks");
@@ -110,7 +110,7 @@ else
 	};
 };
 
-ServerInfo_2("Spawn performed: Vehicle type %1 with %2 troops",_vehicleType,count units _cargoGroup);
+Info_2("Spawn performed: Vehicle type %1 with %2 troops",_vehicleType,count units _cargoGroup);
 
 
 // Allow the convoy a generous time to arrive
@@ -152,9 +152,9 @@ if (_units isEqualTo [] || time > _timeout || _side != (sidesX getVariable _mrkD
 		killZones setVariable [_mrkOrigin,_killzones,true];
 	};
 
-    ServerInfo_2("Reinf on %1 failed, returning with %2 units",_mrkDest,count units _cargoGroup);
+    Info_2("Reinf on %1 failed, returning with %2 units",_mrkDest,count units _cargoGroup);
 };
 
-ServerInfo_2("Reinf on %1 successful, adding %2 units",_mrkDest,count units _cargoGroup);
+Info_2("Reinf on %1 successful, adding %2 units",_mrkDest,count units _cargoGroup);
 
 [_cargoGroup, _mrkDest] call A3A_fnc_enemyGarrison;

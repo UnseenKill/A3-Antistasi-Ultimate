@@ -234,7 +234,7 @@ if (_side != teamPlayer) then
 		private _oldside = _veh getVariable ["ownerSide", teamPlayer];
 		if (_oldside != teamPlayer) then
 		{
-			ServerDebug_2("%1 switching side from %2 to rebels",typeOf _veh,_oldside);
+			Debug_2("%1 switching side from %2 to rebels",typeOf _veh,_oldside);
 			[_veh, teamPlayer, true] call A3A_fnc_vehKilledOrCaptured;
 		};
 		_veh removeEventHandler ["GetIn", _thisEventHandler];

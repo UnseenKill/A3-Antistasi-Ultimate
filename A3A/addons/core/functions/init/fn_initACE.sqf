@@ -24,7 +24,7 @@ if (A3A_hasACEMedical) then {
     ["ace_treatmentStarted", {
         params ["_caller", "_target", "_selectionName", "_className", "_itemUser", "_usedItem"];
         if (_usedItem in ["ACE_atropine", "ACE_epinephrine", "ACE_morphine"]) then {
-            ServerInfo_3("Player: %1 used %2 on %3",name _caller,_usedItem,name _target);
+            Info_3("Player: %1 used %2 on %3",name _caller,_usedItem,name _target);
         };
     }] call CBA_fnc_addEventHandler;
 };
