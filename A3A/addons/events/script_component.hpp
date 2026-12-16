@@ -6,6 +6,7 @@
 // #define DISABLE_COMPILE_CACHE
 
 #ifdef DEBUG_ENABLED_EVENTS
+    #undef DEBUG_MODE_NORMAL
     #define DEBUG_MODE_FULL
 #endif
 
