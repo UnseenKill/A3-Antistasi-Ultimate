@@ -59,8 +59,8 @@ class FSM
                          "private _abort = false;" \n
                          "" \n
                          "// log some broken input errors" \n
-                         "if (isNull _vehicle) exitWith { _abort = true; [1, ""Null vehicle input"", ""ConvoyTravelAir""] call A3A_fnc_log };" \n
-                         "if (isNull (driver _vehicle)) exitWith { _abort = true; [1, ""No driver in vehicle"", ""ConvoyTravelAir""] call A3A_fnc_log };" \n
+                         "if (isNull _vehicle) exitWith { _abort = true; diag_log text ""[ConvoyTravelAir-FSM]: Null vehicle input""; };" \n
+                         "if (isNull (driver _vehicle)) exitWith { _abort = true; diag_log text ""[ConvoyTravelAir-FSM]: No driver in vehicle""; };" \n
                          "" \n
                          "//private _cargoGroup = getVariable [""cargoGroup"", grpNull];" \n
                          "private _cargo = assignedCargo _vehicle;" \n
@@ -163,7 +163,7 @@ class FSM
                                         to="End_and_Abort";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
                                         condition=/*%FSM<CONDITION""">*/"_abort;"/*%FSM</CONDITION""">*/;
-                                        action=/*%FSM<ACTION""">*/"[3, ""Abort called on FSM"", ""ConvoyTravelAir""] call A3A_fnc_log;"/*%FSM</ACTION""">*/;
+                                        action=/*%FSM<ACTION""">*/"if (A3A_core_LogLevel >= 3) then { diag_log text ""[ConvoyTravelAir-FSM]: Abort called on FSM"" };"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
                                 /*%FSM<LINK "Veh_Incapacitate">*/
@@ -174,7 +174,7 @@ class FSM
                                         to="End_and_Cleanup";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
                                         condition=/*%FSM<CONDITION""">*/"!canMove _vehicle || !alive driver _vehicle;"/*%FSM</CONDITION""">*/;
-                                        action=/*%FSM<ACTION""">*/"[2, ""Vehicle or driver died during travel, abandoning"", ""ConvoyTravelAir""] call A3A_fnc_log;"/*%FSM</ACTION""">*/;
+                                        action=/*%FSM<ACTION""">*/"if (A3A_core_LogLevel >= 2) then { diag_log text ""[ConvoyTravelAir-FSM]: Vehicle or driver died during travel, abandoning"" };"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
                                 /*%FSM<LINK "HasArrived">*/
@@ -185,7 +185,7 @@ class FSM
                                         to="Land_and_Unload";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
                                         condition=/*%FSM<CONDITION""">*/"_vehicle distance _destPos < 500;"/*%FSM</CONDITION""">*/;
-                                        action=/*%FSM<ACTION""">*/"[3, ""Helicopter arrived at destination"", ""ConvoyTravelAir""] call A3A_fnc_log;"/*%FSM</ACTION""">*/;
+                                        action=/*%FSM<ACTION""">*/"if (A3A_core_LogLevel >= 3) then { diag_log text ""[ConvoyTravelAir-FSM]: Helicopter arrived at destination"" };"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
                         };
@@ -232,7 +232,7 @@ class FSM
                                         to="End_and_Abort";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
                                         condition=/*%FSM<CONDITION""">*/"_abort;"/*%FSM</CONDITION""">*/;
-                                        action=/*%FSM<ACTION""">*/"[3, ""Abort called on FSM"", ""ConvoyTravelAir""] call A3A_fnc_log;"/*%FSM</ACTION""">*/;
+                                        action=/*%FSM<ACTION""">*/"if (A3A_core_LogLevel >= 3) then { diag_log text ""[ConvoyTravelAir-FSM]: Abort called on FSM"" };"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
                                 /*%FSM<LINK "Veh_Incapacitate">*/
@@ -243,7 +243,7 @@ class FSM
                                         to="End_and_Cleanup";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
                                         condition=/*%FSM<CONDITION""">*/"!canMove _vehicle || !alive driver _vehicle;"/*%FSM</CONDITION""">*/;
-                                        action=/*%FSM<ACTION""">*/"[2, ""Vehicle or driver died during travel, abandoning"", ""ConvoyTravelAir""] call A3A_fnc_log;"/*%FSM</ACTION""">*/;
+                                        action=/*%FSM<ACTION""">*/"if (A3A_core_LogLevel >= 2) then { diag_log text ""[ConvoyTravelAir-FSM]: Vehicle or driver died during travel, abandoning"" };"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
                                 /*%FSM<LINK "HasUnloaded">*/
@@ -255,7 +255,7 @@ class FSM
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
                                         condition=/*%FSM<CONDITION""">*/"{ !isNull objectParent _x } count units _cargoGroup == 0;" \n
                                          ""/*%FSM</CONDITION""">*/;
-                                        action=/*%FSM<ACTION""">*/"[3, ""Helicopter has unloaded cargo"", ""ConvoyTravelAir""] call A3A_fnc_log;"/*%FSM</ACTION""">*/;
+                                        action=/*%FSM<ACTION""">*/"if (A3A_core_LogLevel >= 3) then { diag_log text ""[ConvoyTravelAir-FSM]: Helicopter has unloaded cargo"" };"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
                         };
@@ -294,7 +294,7 @@ class FSM
                          "_crewGroup deleteGroupWhenEmpty true;" \n
                          "private _wp3 = _crewGroup addWaypoint [_originPos vectorAdd [0,0,50], 100];" \n
                          "_wp3 setWaypointType ""MOVE"";" \n
-                         "_wp3 setWaypointStatements [""true"", ""if !(local this) exitWith {}; [3, """"heli return completed"""", """"ConvoyTravelAir""""] call A3A_fnc_log; deleteVehicle (vehicle this); {deleteVehicle _x} forEach thisList""];" \n
+                         "_wp3 setWaypointStatements [""true"", ""if !(local this) exitWith {}; if (A3A_core_LogLevel >= 3) then { diag_log text """"[ConvoyTravelAir-FSM]: heli return completed"""" }; deleteVehicle (vehicle this); {deleteVehicle _x} forEach thisList""];" \n
                          "_wp3 setWaypointBehaviour ""SAFE"";" \n
                          "" \n
                          "//_wp3 setWaypointCompletionRadius 200;			// bugged, often causes waypoint non-termination" \n
@@ -313,7 +313,7 @@ class FSM
                          "	// remove this once addGarrison takes control of the units" \n
                          "	[_cargoGroup, _markers # 1] spawn {" \n
                          "		params[""_cargo"", ""_marker""];" \n
-                         "		[3, ""Entering garrison reinf despawn loop"", ""ConvoyTravelAir""] call A3A_fnc_log;" \n
+                         "		if (A3A_core_LogLevel >= 3) then { diag_log text ""[ConvoyTravelAir-FSM]: Entering garrison reinf despawn loop"" };" \n
                          "		waitUntil {sleep 5; (spawner getVariable _marker == 2)};" \n
                          "		{ deleteVehicle _x } forEach units _cargo;" \n
                          "		deleteGroup _cargo;" \n
@@ -349,7 +349,7 @@ class FSM
                                         to="End_and_Abort";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
                                         condition=/*%FSM<CONDITION""">*/"_abort;"/*%FSM</CONDITION""">*/;
-                                        action=/*%FSM<ACTION""">*/"[3, ""Abort called on FSM"", ""ConvoyTravelAir""] call A3A_fnc_log;"/*%FSM</ACTION""">*/;
+                                        action=/*%FSM<ACTION""">*/"if (A3A_core_LogLevel >= 3) then { diag_log text ""[ConvoyTravelAir-FSM]: Abort called on FSM"" };"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
                                 /*%FSM<LINK "Veh_Incapacitate">*/
@@ -360,7 +360,7 @@ class FSM
                                         to="End_and_Cleanup";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
                                         condition=/*%FSM<CONDITION""">*/"!canMove _vehicle || !alive driver _vehicle;"/*%FSM</CONDITION""">*/;
-                                        action=/*%FSM<ACTION""">*/"[2, ""Vehicle or driver died during travel, abandoning"", ""ConvoyTravelAir""] call A3A_fnc_log;"/*%FSM</ACTION""">*/;
+                                        action=/*%FSM<ACTION""">*/"if (A3A_core_LogLevel >= 2) then { diag_log text ""[ConvoyTravelAir-FSM]: Vehicle or driver died during travel, abandoning"" };"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
                                 /*%FSM<LINK "HasArrived">*/
@@ -371,7 +371,7 @@ class FSM
                                         to="Land_and_Unload";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
                                         condition=/*%FSM<CONDITION""">*/"_vehicle distance _destPos < 500;"/*%FSM</CONDITION""">*/;
-                                        action=/*%FSM<ACTION""">*/"[3, ""Helicopter arrived at destination"", ""ConvoyTravelAir""] call A3A_fnc_log;"/*%FSM</ACTION""">*/;
+                                        action=/*%FSM<ACTION""">*/"if (A3A_core_LogLevel >= 3) then { diag_log text ""[ConvoyTravelAir-FSM]: Helicopter arrived at destination"" };"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
                                 /*%FSM<LINK "Nothing_to_follo">*/

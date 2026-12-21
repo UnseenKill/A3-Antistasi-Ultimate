@@ -494,38 +494,6 @@
                 <Chinesesimp>Antistasi - 解放 Isla Duala</Chinesesimp>
                 <Turkish>Antistasi - Liberation of Isla Duala</Turkish>
             </Key>
-            <Key ID="STR_antistasi_mission_info_journal_A3A_logDebugConsole_All_none_dev">
-                <Original>All none dev</Original>
-                <French>Enregistrer les non-développeurs</French>
-                <Russian>Логгировать не-разработчиков</Russian>
-                <Korean>모두(개발자 버전 제외)</Korean>
-                <Chinesesimp>除开发外</Chinesesimp>
-                <Turkish>Geliştirici olmayanların tümü</Turkish>
-            </Key>
-            <Key ID="STR_antistasi_mission_info_journal_A3A_logDebugConsole_Dev">
-                <Original>Dev</Original>
-                <French>Enregistrer tout le monde</French>
-                <Russian>Логгировать всех</Russian>
-                <Korean>개발자 버전</Korean>
-                <Chinesesimp>开发</Chinesesimp>
-                <Turkish>Geliştirici</Turkish>
-            </Key>
-            <Key ID="STR_antistasi_mission_info_journal_A3A_logDebugConsole_None">
-                <Original>None</Original>
-                <French>N'enregistrez personne</French>
-                <Russian>Не логировать никого</Russian>
-                <Korean>없음</Korean>
-                <Chinesesimp>无</Chinesesimp>
-                <Turkish>Hiçbiri</Turkish>
-            </Key>
-            <Key ID="STR_antistasi_mission_info_journal_A3A_logDebugConsole_name">
-                <Original>Log debug console use during setup</Original>
-                <French>Utilisation de la console de débogage pendant l'installation</French>
-                <Russian>Логгировать использование дебаг консоли</Russian>
-                <Korean>설정 중 디버그 콘솔 사용 기록하기</Korean>
-                <Chinesesimp>在设置过程中记录调试控制台的使用情况</Chinesesimp>
-                <Turkish>Kurulum sırasında hata ayıklama konsolu kullanımını günlüğe kaydet</Turkish>
-            </Key>
             <Key ID="STR_antistasi_mission_info_journal_LogLevel_Debug">
                 <Original>Debug</Original>
                 <French>Débogage</French>
@@ -549,14 +517,6 @@
                 <Korean>정보</Korean>
                 <Chinesesimp>信息</Chinesesimp>
                 <Turkish>Bilgi</Turkish>
-            </Key>
-            <Key ID="STR_antistasi_mission_info_journal_LogLevel_Verbose">
-                <Original>Verbose</Original>
-                <French>Détaillé</French>
-                <Russian>Подробный</Russian>
-                <Korean>세부 정보</Korean>
-                <Chinesesimp>详细</Chinesesimp>
-                <Turkish>Ayrıntılı</Turkish>
             </Key>
             <Key ID="STR_antistasi_mission_info_journal_LogLevel_name">
                 <Original>Logging Level during setup</Original>

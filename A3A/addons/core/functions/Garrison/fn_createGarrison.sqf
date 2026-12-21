@@ -58,7 +58,7 @@ while {!(_preferred isEqualType [])} do
 
   if(debug) then
   {
-      DebugArray("Garrison on "+_marker+" is now set",_garrison);
+      Debug_2("Garrison on %1 is now set: %2",_marker,_garrison);
   };
 
   [_marker] call A3A_fnc_updateReinfState;

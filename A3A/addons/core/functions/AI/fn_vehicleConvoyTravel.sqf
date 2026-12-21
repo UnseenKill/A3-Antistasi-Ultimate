@@ -55,11 +55,11 @@ while {true} do
 
     // Exit conditions
     if (!canMove _vehicle || !alive driver _vehicle || { lifeState driver _vehicle == "INCAPACITATED" }) exitWith {
-        ServerInfo("Vehicle or driver died during travel, abandoning");
+        Info("Vehicle or driver died during travel, abandoning");
     };
     if (_vehIndex == -1) exitWith {};				// external abort
     if (_vehicle distance _destination < 50) exitWith {
-        ServerDebug("Vehicle arrived at destination");
+        Debug("Vehicle arrived at destination");
         { deleteWaypoint _x } forEachReversed waypoints (group _vehicle);
         if !(isNull (gunner _vehicle)) then { // If the vehicle has gunner, make them patrol
             [(group _vehicle), "Patrol_Area", 25, 100, 250, true, _destination, false] call A3A_fnc_patrolLoop;
@@ -81,7 +81,7 @@ while {true} do
         _timeout = time + (_vehicle distance2D _nextPos);
     };
     if (!_critical && time > _timeout) exitWith {
-        ServerInfo("Vehicle stuck during travel, abandoning");
+        Info("Vehicle stuck during travel, abandoning");
     };
 
     // Hack to work around Arma bugging out and refusing to path

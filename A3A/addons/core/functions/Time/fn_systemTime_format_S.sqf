@@ -24,14 +24,5 @@ Example:
     [2009,15,6,13,45,30,420] call A3A_fnc_systemTime_format_S;  // "2009-15-06 13:45:30:420"
     systemTimeUTC call A3A_fnc_systemTime_format_S;
 */
-params [
-    "_year",
-    "_month",
-    "_day",
-    "_hour",
-    "_minute",
-    "_second",
-    "_millisecond"
-];
-
-(str _year) + "-" + ((str _month) call A3A_fnc_pad_2Digits) + "-" + ((str _day) call A3A_fnc_pad_2Digits) + " " + ((str _hour) call A3A_fnc_pad_2Digits) + ":" + ((str _minute) call A3A_fnc_pad_2Digits) + ":" + ((str _second) call A3A_fnc_pad_2Digits) + ":" + ((str _millisecond) call A3A_fnc_pad_3Digits );
+private _utc = _this apply { if (_x < 10) then { "0" + str _x } else { str _x } };
+format["%1 %2", _utc select[0, 3] joinString "-", _utc select[3, 4] joinString ":"];
