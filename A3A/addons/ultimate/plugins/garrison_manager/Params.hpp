@@ -1,8 +1,7 @@
 // Included by "CfgAddon.hpp", the A3A parent class is declared there
 
 class Params {
-    class AllParams;
-    class ExperimentalParams: AllParams {};
+    class ExperimentalParams;
 
     class EGVAR(ultimate,useAdvancedGarrisonManager): ExperimentalParams {
         after = "ExperimentalParams";
