@@ -75,11 +75,17 @@ if ("unpack" in _flags) then {
 
 if ("build" in _flags) then {
     _object lockInventory true;
-    _object addAction [
-        localize "STR_A3A_buildingplacer",
+    private _actionId = _object addAction[
+        "",
         { [_this#0, 75, _this#0] spawn A3A_fnc_buildingPlacerStart },
-        nil, 1.5, true, true, "",
-        "(isNull attachedTo _originalTarget)", 4
+        nil, 5, true, true, "",
+        "(isNull attachedTo _originalTarget)", 10
+    ];
+    
+    _object setUserActionText[
+        _actionId,
+        format["<img image=""\a3\ui_f\data\igui\cfg\actions\repair_ca.paa"" size=""1.6"" shadow=""2"" /> %1", localize "STR_A3A_buildingplacer"],
+        format["<img image=""\a3\ui_f\data\igui\cfg\actions\repair_ca.paa"" size=""2"" shadow=""2"" /> %1", localize "STR_A3A_buildingplacer"]
     ];
 };
 
