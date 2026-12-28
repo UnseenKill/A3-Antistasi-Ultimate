@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 //Define and publish log level first thing, so we can start logging appropriately.
 //Sets a log level for feedback, 1=Errors, 2=Information, 3=DEBUG, 4=Verbose

@@ -28,13 +28,11 @@
 
 #include "..\script_component.hpp"
 if (!isServer) exitWith {};
-if (EGVAR(ultimate,disableBazaar)) exitWith {};
 
 private _fnc_load = {
     // SERVER: restores traders and sealed crates from the profile save.
     if (ABZ_loaded) exitWith {};
     ABZ_loaded = true;
-    if !(missionNamespace getVariable ["ABZ_persistence", true]) exitWith {};
 
     A3A_saveTarget params ["_serverID", "_campaignID", ""];
     private _namespace = [profileNamespace, missionProfileNamespace] select (_serverID isEqualTo false);
@@ -148,8 +146,14 @@ private _fnc_load = {
 };
 
 sleep 5;	// let Antistasi finish stamping its factions/arsenal
+
+// we (may) need these regardless of whether bazaar traders are disabled, for loot crates and the legacy arms dealer
 call ABZ_fnc_buildPool;
 call ABZ_fnc_buildVehPool;
+
+if (GVAR(disableBazaar)) exitWith {};
+
+// we don't need the rest of these, if bazaar traders are disabled
 call ABZ_fnc_dealerReach;	// build the Arms Dealer lookup here, scheduled, not mid-restock
 call _fnc_load;
 call ABZ_fnc_publishStalls;
