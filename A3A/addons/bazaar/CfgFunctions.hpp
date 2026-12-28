@@ -28,6 +28,7 @@ class CfgFunctions
 
 			// --- stock pool (server) ---
 			PATHTO_FNC(buildPool);
+			PATHTO_FNC(poolFromFactionMods);
 			PATHTO_FNC(poolFromFactions);
 			PATHTO_FNC(poolFromConfigs);
 			PATHTO_FNC(isUnlocked);
