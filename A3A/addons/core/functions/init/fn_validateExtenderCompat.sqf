@@ -42,7 +42,7 @@ private _ourVersion = parseNumber([VERSION_AR_FULL] select[0, 2] joinString ".")
 private _extender = createHashMapFromArray[
     ["compatDeclared", 0],
     ["compatReason", "compatible"],
-    ["compatStatus", 0], // 0=all good, 1=incompatible, 2=might be compatible
+    ["compatStatus", EXTENDER_STATUS_GOOD], // 0=all good, 1=incompatible, 2=might be compatible
     ["extender", configName _config]
 ];
 
@@ -59,7 +59,7 @@ AUGMENT_PROPERTY(Array,A3A_extenderCompatibility,configNull);
 
 try {
     if !(_extender get "A3A_extenderCompatibility" isEqualType []) then {
-        throw ["missing A3A_extenderCompatibility information or it's not an array", 1];
+        throw ["missing A3A_extenderCompatibility information or it's not an array", EXTENDER_STATUS_INCOMPATIBLE];
     };
 
     private _compatVersion = _extender get "A3A_extenderCompatibility";
@@ -68,26 +68,26 @@ try {
         ["_major", nil, [0]],
         ["_minor", nil, [0]]
     ]) then {
-        throw ["A3A_extenderCompatibility needs to be an array with two integer elements", 1];
+        throw ["A3A_extenderCompatibility needs to be an array with two integer elements", EXTENDER_STATUS_INCOMPATIBLE];
     };
 
     _compatVersion = parseNumber format["%1.%2", _major, _minor];
     _extender set["compatDeclared", _compatVersion];
 
     if (_major > MAJOR) then {
-        throw ["can't declare compatibility for a higher major version", 1];
+        throw ["can't declare compatibility for a higher major version", EXTENDER_STATUS_INCOMPATIBLE];
     };
 
     if (_minor > MINOR) then {
-        throw ["can't declare compatibility for a higher minor version", 1];
+        throw ["can't declare compatibility for a higher minor version", EXTENDER_STATUS_INCOMPATIBLE];
     };
 
-    if (MINOR > 0 && {_minor isEqualTo 0}) then {
-        throw ["only declared compatibility for major versions", 2];
+    if (MINOR > 0 && _minor isEqualTo 0 && { _extender get "extenderType" isEqualTo "full" }) then {
+        throw ["only declared compatibility for major versions", EXTENDER_STATUS_MIGHT_BE_COMPATIBLE];
     };
 
     if (_compatVersion < _ourVersion) then {
-        throw ["compatibility version is lower than our version", 1];
+        throw ["compatibility version is lower than our version", EXTENDER_STATUS_INCOMPATIBLE];
     };
 } catch {
     _exception params["_reason","_status"];
