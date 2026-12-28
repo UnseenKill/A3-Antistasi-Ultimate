@@ -1,4 +1,5 @@
-# Folders
+# dot-files, backups
+.vscode/
 .exclude/
 .github/*
 !.github/workflows/
@@ -15,7 +16,10 @@ release*/
 *.pbo.bak
 *.png
 *.blend1
+AntistasiBuilder.cfg
 
+# HEMTT local build flag
+A3A/.local
 
 # Ignore Python bytecode files and bytecode-cache folder
 __pycache__/
