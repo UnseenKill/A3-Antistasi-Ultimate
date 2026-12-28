@@ -2,7 +2,4 @@
 #define A3A_CORE_SCRIPT_COMPONENT_HPP
 #define COMPONENT core
 #include "Includes\script_mod.hpp"
-#define EXTENDER_STATUS_GOOD 0
-#define EXTENDER_STATUS_INCOMPATIBLE 1
-#define EXTENDER_STATUS_MIGHT_BE_COMPATIBLE 2
 #endif

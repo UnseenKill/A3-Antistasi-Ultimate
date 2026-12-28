@@ -102,14 +102,16 @@ EGVAR(core,extendersLoaded) apply {
             _control lnbSetText[[_index, 3], "No information"];
             _control lnbSetColor[[_index, 0], [0.8, 0, 0, 1]];
         };
-        case (_extender get "compatStatus" isEqualTo 0): {
+        case (_extender get "compatStatus" isEqualTo EXTENDER_STATUS_GOOD): {
             //_control lnbSetColor[[_index, 0], [0, 0.8, 0, 1]];
         };
-        case (_extender get "compatStatus" isEqualTo 1): {
-            _control lnbSetColor[[_index, 0], [0.8, 0, 0, 1]];
-        };
-        case (_extender get "compatStatus" isEqualTo 2): {
+        case (_extender get "compatStatus" isEqualTo EXTENDER_STATUS_MIGHT_BE_COMPATIBLE): {
             _control lnbSetColor[[_index, 0], [0.8, 0.6, 0, 1]];
+        };
+        case (_extender get "compatStatus" isEqualTo EXTENDER_STATUS_CONFLICT);
+        case (_extender get "compatStatus" isEqualTo EXTENDER_STATUS_INCOMPATIBLE): {
+            _control lnbSetColor[[_index, 0], [0.8, 0, 0, 1]];
+            _control lnbSetPicture[[_index, 0], "\A3\ui_f\data\map\markers\military\warning_CA.paa"];
         };
     }
 };

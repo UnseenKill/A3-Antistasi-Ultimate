@@ -52,7 +52,7 @@ private _extenders = QUOTE(
     [_x] call _validation;
 };
 
-GVAR(extendersLoaded) = _extenders apply {
+_extenders = _extenders apply {
     [
         _x get "author",
         _x get "name",
@@ -61,9 +61,12 @@ GVAR(extendersLoaded) = _extenders apply {
     ]
 };
 
-GVAR(extendersLoaded) sort true;
-GVAR(extendersLoaded) = GVAR(extendersLoaded) apply { _x select -1 };
+_extenders sort true;
+_extenders = _extenders apply { _x select -1 };
 
+_extenders = [_extenders] call FUNCMAIN(validateExtenderInfo);
+
+GVAR(extendersLoaded) = _extenders;
 GVAR(extendersLoadedInvalid) = GVAR(extendersLoaded) select {
     (_x get "compatStatus" isNotEqualTo EXTENDER_STATUS_GOOD)
 };

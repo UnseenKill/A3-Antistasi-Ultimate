@@ -435,6 +435,7 @@ class CfgFunctions
             SPATHTO_FNC(init,startGame);
             SPATHTO_FNC(init,tags);
             SPATHTO_FNC(init,validateExtenderCompat);
+            SPATHTO_FNC(init,validateExtenderInfo);
         };
 
         class Intel {

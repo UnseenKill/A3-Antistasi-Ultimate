@@ -22,19 +22,27 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-Trace_1(QFUNCMAIN(validateExtenderCompat),_this);
+TRACE_1(QFUNCMAIN(validateExtenderCompat),_this);
 
 if !assert(params[
     ["_config", nil, [configNull]]
 ]) exitWith {};
 
-#define AUGMENT_PROPERTY(type,name,defaultValue) (if (is##type(_config >> QUOTE(name))) then { \
-    _extender set[QUOTE(name), get##type(_config >> QUOTE(name))]; \
-} else { \
-    if (!isNil "_addonRootConfig" && { is##type(_addonRootConfig >> QUOTE(name)) }) then { \
-        _extender set[QUOTE(name), get##type(_addonRootConfig >> QUOTE(name))]; \
-    } else { \
-        _extender set[QUOTE(name), defaultValue]; \
+#define AUGMENT_PROPERTY(type,name,defaultValue) (call { \
+    private _name = QUOTE(name); \
+    if (_name find "A3A_" == 0) then { \
+        _name = _name select [4]; \
+    }; \
+    switch true do { \
+        case (is##type(_config >> QUOTE(name))): { \
+            _extender set[_name, get##type(_config >> QUOTE(name))]; \
+        }; \
+        case (!isNil "_addonRootConfig" && { is##type(_addonRootConfig >> QUOTE(name)) }): { \
+            _extender set[_name, get##type(_addonRootConfig >> QUOTE(name))]; \
+        }; \
+        default { \
+            _extender set[_name, defaultValue]; \
+        }; \
     }; \
 })
 
@@ -56,19 +64,38 @@ AUGMENT_PROPERTY(Text,author,"Unknown");
 AUGMENT_PROPERTY(Text,name,configName _config);
 AUGMENT_PROPERTY(Number,version,0);
 AUGMENT_PROPERTY(Array,A3A_extenderCompatibility,configNull);
+AUGMENT_PROPERTY(Text,A3A_extenderType,"");
+AUGMENT_PROPERTY(Array,A3A_extenderOverrides,nil);
 
 try {
-    if !(_extender get "A3A_extenderCompatibility" isEqualType []) then {
-        throw ["missing A3A_extenderCompatibility information or it's not an array", EXTENDER_STATUS_INCOMPATIBLE];
+    switch (_extender get "extenderType") do {
+        case "full": {
+            if (isNil { _extender get "extenderOverrides" }) then {
+                throw ["full extenders must have overrides specified", EXTENDER_STATUS_INCOMPATIBLE];
+            };
+        };
+        case "configOnly";
+        case "template": {
+            if !(isNil { _extender get "extenderOverrides" }) then {
+                throw ["template/configOnly extenders must not have overrides specified", EXTENDER_STATUS_INCOMPATIBLE];
+            };
+        };
+        default {
+            throw ["extenderType is wrong/not specified; must be one of ""configOnly"",""full"",""template""", EXTENDER_STATUS_INCOMPATIBLE];
+        };
     };
 
-    private _compatVersion = _extender get "A3A_extenderCompatibility";
+    if !(_extender get "extenderCompatibility" isEqualType []) then {
+        throw ["missing extenderCompatibility information or it's not an array", EXTENDER_STATUS_INCOMPATIBLE];
+    };
+
+    private _compatVersion = _extender get "extenderCompatibility";
 
     if !assert(_compatVersion params[
         ["_major", nil, [0]],
         ["_minor", nil, [0]]
     ]) then {
-        throw ["A3A_extenderCompatibility needs to be an array with two integer elements", EXTENDER_STATUS_INCOMPATIBLE];
+        throw ["extenderCompatibility needs to be an array with two integer elements", EXTENDER_STATUS_INCOMPATIBLE];
     };
 
     _compatVersion = parseNumber format["%1.%2", _major, _minor];
