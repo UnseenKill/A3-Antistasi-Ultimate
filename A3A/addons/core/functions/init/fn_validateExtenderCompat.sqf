@@ -55,20 +55,20 @@ private _addonRootConfig = if !(isText(_config >> "addonRootClass")) then {
 AUGMENT_PROPERTY(Text,author,"Unknown");
 AUGMENT_PROPERTY(Text,name,configName _config);
 AUGMENT_PROPERTY(Number,version,0);
-AUGMENT_PROPERTY(Array,A3A_compatibility,configNull);
+AUGMENT_PROPERTY(Array,A3A_extenderCompatibility,configNull);
 
 try {
-    if !(_extender get "A3A_compatibility" isEqualType []) then {
-        throw ["missing A3A_compatibility information or it's not an array", 1];
+    if !(_extender get "A3A_extenderCompatibility" isEqualType []) then {
+        throw ["missing A3A_extenderCompatibility information or it's not an array", 1];
     };
 
-    private _compatVersion = _extender get "A3A_compatibility";
+    private _compatVersion = _extender get "A3A_extenderCompatibility";
 
     if !assert(_compatVersion params[
         ["_major", nil, [0]],
         ["_minor", nil, [0]]
     ]) then {
-        throw ["A3A_compatibility needs to be an array with two integer elements", 1];
+        throw ["A3A_extenderCompatibility needs to be an array with two integer elements", 1];
     };
 
     _compatVersion = parseNumber format["%1.%2", _major, _minor];
