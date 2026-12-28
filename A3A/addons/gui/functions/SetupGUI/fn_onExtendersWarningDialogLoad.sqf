@@ -112,6 +112,7 @@ EGVAR(core,extendersLoaded) apply {
         case (_extender get "compatStatus" isEqualTo EXTENDER_STATUS_INCOMPATIBLE): {
             _control lnbSetColor[[_index, 0], [0.8, 0, 0, 1]];
             _control lnbSetPicture[[_index, 0], "\A3\ui_f\data\map\markers\military\warning_CA.paa"];
+            _control lnbSetPictureColor[[_index, 0], [[0.7, 0, 0, 1], [1, 0, 0, 1]] select(_extender get "compatStatus" isEqualTo EXTENDER_STATUS_CONFLICT)];
         };
     }
 };

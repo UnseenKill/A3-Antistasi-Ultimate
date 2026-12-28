@@ -45,9 +45,9 @@ _extendedData apply {
         continueWith _extender;
     };
 
-    private _overrides = _extender get "extenderOverrides";
+    private _overrides = _extender get "extenderOverrides" apply { trim _x };
 
-    _overrides apply {
+    (_overrides - [""]) apply {
         private _functionName = toLowerANSI _x;
         private _overridingExtenders = _overriddenFunctions getOrDefault[_functionName, [], true];
         _overridingExtenders pushBackUnique _extenderName;
