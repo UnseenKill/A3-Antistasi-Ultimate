@@ -21,6 +21,8 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
+TRACE_1(QFUNCMAIN(initExtenderDetection),_this);
+
 private _ignore = [
     QUOTE(DOUBLES(PREFIX,bazaar)),
     QUOTE(DOUBLES(PREFIX,config_fixes)),
@@ -60,23 +62,23 @@ GVAR(extendersLoaded) = _extenders apply {
 };
 
 GVAR(extendersLoaded) sort true;
-GVAR(extendersLoaded) = GVAR(extendersLoaded) apply { _x select - 1 };
+GVAR(extendersLoaded) = GVAR(extendersLoaded) apply { _x select -1 };
 
 GVAR(extendersLoadedInvalid) = GVAR(extendersLoaded) select {
     (_x get "compatStatus" isNotEqualTo EXTENDER_STATUS_GOOD)
 };
 
-Info("Extender detection completed.");
+INFO("Extender detection completed.");
 
 if (GVAR(extendersLoaded) isEqualTo []) then {
-    Info("No extenders loaded/found.");
+    INFO("No extenders loaded/found.");
 } else {
-    Info_2("Found %1 extenders. %2 of which have compatibility issues.",count GVAR(extendersLoaded),count GVAR(extendersLoadedInvalid));
+    INFO_2("Found %1 extenders. %2 of which have compatibility issues.",count GVAR(extendersLoaded),count GVAR(extendersLoadedInvalid));
     {
         if (_x get "compatStatus" isEqualTo EXTENDER_STATUS_GOOD) then {
-            Info_5("#%1: %2 [title: %3, author: %4, version: %5]",_forEachIndex,_x,_x get "name",_x get "author",_x get "version");
+            INFO_5("#%1: %2 [title: %3, author: %4, version: %5]",_forEachIndex,_x,_x get "name",_x get "author",_x get "version");
         } else {
-            Info_6("#%1: %2 [title: %3, author: %4, version: %5] (incompatible: %6)",_forEachIndex,_x,_x get "name",_x get "author",_x get "version",_x get "compatReason");
+            INFO_6("#%1: %2 [title: %3, author: %4, version: %5] (incompatible: %6)",_forEachIndex,_x,_x get "name",_x get "author",_x get "version",_x get "compatReason");
         };
     } forEach GVAR(extendersLoaded);
 };
