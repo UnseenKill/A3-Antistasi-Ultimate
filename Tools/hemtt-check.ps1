@@ -100,10 +100,11 @@ function Invoke-HemttCheck {
     $PSNativeCommandUseErrorActionPreference = $false
     $project = (Resolve-Path -LiteralPath $ProjectPath).Path
     $command = (Get-Command $Hemtt -CommandType Application).Source
-    $arguments = @('check', '--no-color')
+    $arguments = @('check')
     if (-not $NoBaseline) {
         $baseline = (Resolve-Path -LiteralPath $BaselinePath).Path
         $arguments += @('--baseline-file', $baseline)
+        $arguments += '--no-color'
     }
     if ($Pedantic) { $arguments += '--pedantic' }
 
@@ -115,7 +116,12 @@ function Invoke-HemttCheck {
         Move-Addons -ProjectPath $project -Exclude $Exclude
 
         Verbose "Running HEMTT check with command: $command $($arguments -join ' ')"
-        $output = @(& $command @arguments 2>&1 | ForEach-Object { $_.ToString() })
+        if (-not $NoBaseline) {
+            $output = @(& $command @arguments 2>&1 | ForEach-Object { $_.ToString() })
+        } else {
+            & $command @arguments
+            $output = @()
+        }
         $exitCode = $LASTEXITCODE
         Verbose "HEMTT check completed with exit code $exitCode"
 
