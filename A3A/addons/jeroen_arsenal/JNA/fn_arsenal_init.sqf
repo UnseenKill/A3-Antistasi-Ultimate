@@ -5,7 +5,7 @@
 ///////////////////////////////////////////////////////////////////////////////////////////
 scriptName "fn_arsenal_init.sqf";
 private _fileName = "fn_arsenal_init.sqf";
-[2,"JNA init started",_fileName] call A3A_fnc_log;
+Info("JNA init started");
 params [["_object",objNull,[objNull]]];
 
 //check if it was already initialised

@@ -15,27 +15,15 @@ class Params
         };
         default = -1;
     };
-    class LogLevel
+    class EGVAR(core,LogLevel)
     {
         title = "$STR_antistasi_mission_info_journal_LogLevel_name";
-        values[] = {1,2,3,4};
+        values[] = {1,2,3};
         texts[] = {
             "$STR_antistasi_mission_info_journal_LogLevel_Error",
             "$STR_antistasi_mission_info_journal_LogLevel_Info",
-            "$STR_antistasi_mission_info_journal_LogLevel_Debug",
-            "$STR_antistasi_mission_info_journal_LogLevel_Verbose"
+            "$STR_antistasi_mission_info_journal_LogLevel_Debug"
         };
         default = 2;
-    };
-    class A3A_logDebugConsole
-    {
-        title = "$STR_antistasi_mission_info_journal_A3A_logDebugConsole_name";
-        values[] = {-1,1,2};
-        texts[] = {
-            "$STR_antistasi_mission_info_journal_A3A_logDebugConsole_None",
-            "$STR_antistasi_mission_info_journal_A3A_logDebugConsole_All_none_dev",
-            "$STR_antistasi_mission_info_journal_A3A_logDebugConsole_Dev"
-        };
-        default = 1;
     };
 };

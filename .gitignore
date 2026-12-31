@@ -5,6 +5,11 @@
 !.github/workflows/
 .hemttout/
 .idea/
+.vscode/
+build/
+release*/
+
+# Files
 *.biprivatekey
 *.log
 *.pbo
@@ -16,30 +21,16 @@ AntistasiBuilder.cfg
 # HEMTT local build flag
 A3A/.local
 
-#Ignore mission files that have been copied to A3-Antistasi
-A3-Antistasi/description.ext
-A3-Antistasi/mission.sqm
-A3-Antistasi/roadsDB*.sqf
-A3-Antistasi/PIC.jpg
-A3-Antistasi/ak.jpg
-A3-Antistasi/Navigation/
-A3-Antistasi/Pictures/Mission/
-
-#Keys
-Antistasi-Plus.biprivatekey
-Antistasi-Ultimate.biprivatekey
-
-#Ignore Python bytecode files and bytecode-cache folder
+# Ignore Python bytecode files and bytecode-cache folder
 __pycache__/
-build/
-release*/
-dev/
+
+# Misc
 Tools/TownGenerator/output.txt
 Tools/csvparser/output/*.txt
 Tools/csvparser/csv/*.csv
 Tools/csvparser/xlsx2csv/*.xlsx
 Tools/csvparser/xlsx2csv/*.csv
-*.py[cod]
 Tools/ValidationResults.txt
 Tools/ValidationTemplates.txt
-/Tools/csvparser/output
+Tools/csvparser/output
+*.py[cod]

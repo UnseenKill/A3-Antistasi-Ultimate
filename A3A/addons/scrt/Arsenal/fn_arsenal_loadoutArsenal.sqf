@@ -123,9 +123,6 @@
 	["passthrough","armor","maximumLoad","mass"],\
 	[false,false,false,false]
 
-#undef ERROR
-#define ERROR if !(_item in _disabledItems) then {_disabledItems set [count _disabledItems,_item];};
-
 #define SORT_DEFAULT 0
 #define SORT_AMOUNT 1
 #define SORT_ALPHABETICAL 2

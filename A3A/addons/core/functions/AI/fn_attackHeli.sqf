@@ -55,7 +55,7 @@ while {true} do {
    };
 };
 
-ServerInfo("Attack heli aborted due to damage");
+Info("Attack heli aborted due to damage");
 _group setVariable ["A3A_AIScriptHandle", nil];
 [_vehicle] spawn A3A_fnc_VEHDespawner;
 [_group] spawn A3A_fnc_enemyReturnToBase;

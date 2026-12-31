@@ -8,7 +8,7 @@ _positionX = getMarkerPos _markerX;
 _sideX = sidesX getVariable [_markerX,sideUnknown];
 private _faction = Faction(_sideX);
 
-ServerInfo_1("Spawning Control Point %1",_markerX);
+Info_1("Spawning Control Point %1",_markerX);
 
 if ((_sideX == teamPlayer) or (_sideX == sideUnknown)) exitWith {};
 if (markersX findIf { (sidesX getVariable[_x, sideUnknown] != _sideX) && {_positionX inArea _x} } != -1) exitWith {};
@@ -27,7 +27,6 @@ A3A_hasIFA = false;
 //IFA Detection
 if (isClass (configFile >> "CfgPatches" >> "LIB_core")) then {
     A3A_hasIFA = true;
-    [2,"Iront Front Detected.",_fnc_scriptName] call A3A_fnc_log;
 };
 
 _isControl = isOnRoad _positionX;

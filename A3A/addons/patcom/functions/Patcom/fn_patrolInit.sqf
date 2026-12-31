@@ -83,4 +83,4 @@ PATCOM_Garrison_Positions = createHashMapFromArray [
 ];
 
 PATCOM_INIT_COMPLETE = true;
-Info("PATCOM | Init Complete");
+Info("Init Complete");

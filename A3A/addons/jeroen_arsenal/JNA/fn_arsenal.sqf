@@ -86,9 +86,6 @@
 	["passthrough","armor","maximumLoad","mass"],\
 	[false,false,false,false]
 
-#undef ERROR
-#define ERROR if !(_item in _disabledItems) then {_disabledItems set [count _disabledItems,_item];};
-
 #define SORT_DEFAULT 0
 #define SORT_AMOUNT 1
 #define SORT_ALPHABETICAL 2
@@ -3002,11 +2999,7 @@ switch _mode do {
 			case (_key in [DIK_RETURN,DIK_NUMPADENTER]): {
 				_ctrlTemplate = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_TEMPLATE;
 				if (ctrlFade _ctrlTemplate == 0) then {
-					if (0 == BIS_fnc_arsenal_type) then {
-						["buttonTemplateOK",[_display]] spawn jn_fnc_arsenal;
-					} else {
-						["buttonTemplateOK",[_display]] spawn jn_fnc_arsenal;
-					};
+					["buttonTemplateOK",[_display]] spawn jn_fnc_arsenal;
 					_return = true;
 				};
 			};

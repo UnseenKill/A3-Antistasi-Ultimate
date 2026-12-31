@@ -37,7 +37,7 @@ for "_i" from (tierPreference + 1) to tierWar do
     if(true || debug) then
     {
       Debug_1("Airport_preference hit level %1",tierWar);
-      DebugArray("Airport_preference",_preference);
+      Debug_1("Airport_preference: %1",_preference);
     };
     garrison setVariable ["Airport_preference", _preference, true];
     garrison setVariable ["Airport_statics", (airportStaticsTiers select _index), true];
@@ -65,7 +65,7 @@ for "_i" from (tierPreference + 1) to tierWar do
     if(true || debug) then
     {
       Debug_1("MilitaryBase_preference hit level %1",tierWar);
-      DebugArray("MilitaryBase_preference",_preference);
+      Debug_1("MilitaryBase_preference: %1",_preference);
     };
     garrison setVariable ["MilitaryBase_preference", _preference, true];
     garrison setVariable ["MilitaryBase_statics", (milbaseStaticsTiers select _index), true];
@@ -90,7 +90,7 @@ for "_i" from (tierPreference + 1) to tierWar do
     if(true || debug) then
     {
       Debug_1("Outpost_preference hit level %1",tierWar);
-      DebugArray("Outpost_preference",_preference);
+      Debug_1("Outpost_preference: %1",_preference);
     };
     garrison setVariable ["Outpost_preference", _preference, true];
     garrison setVariable ["Outpost_statics", (outpostStaticsTiers select _index), true];
@@ -105,7 +105,7 @@ for "_i" from (tierPreference + 1) to tierWar do
     if(true || debug) then
     {
         Debug_1("City_preference hit level %1",tierWar);
-        DebugArray("City_preference",_preference);
+        Debug_1("City_preference: %1",_preference);
     };
     garrison setVariable ["City_preference", _preference, true];
 
@@ -126,7 +126,7 @@ for "_i" from (tierPreference + 1) to tierWar do
     if(true || debug) then
     {
       Debug_1("Other_preference hit level %1",tierWar);
-      DebugArray("Other_preference",_preference);
+      Debug_1("Other_preference: %1",_preference);
     };
     garrison setVariable ["Other_preference", _preference, true];
 

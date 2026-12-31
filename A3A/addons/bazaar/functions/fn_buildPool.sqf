@@ -12,7 +12,7 @@ private _classes = switch (_source) do {
 	default { [] };
 };
 if (count _classes < 20) then {
-	Warning_1("Faction gear scan found only %1 classes - falling back to a full config scan",count _classes);
+	WARNING_1("Faction gear scan found only %1 classes - falling back to a full config scan",count _classes);
 	_classes = [];
 };
 if (_classes isEqualTo []) then { _classes = call ABZ_fnc_poolFromConfigs };

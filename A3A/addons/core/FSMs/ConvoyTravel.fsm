@@ -47,10 +47,10 @@ class FSM
                          "private _abort = false;" \n
                          "" \n
                          "// log some broken input errors" \n
-                         "if (isNull _vehicle) exitWith { _abort = true; [1, ""Null vehicle input"", ""ConvoyTravel""] call A3A_fnc_log };" \n
-                         "if (count _route == 0) exitWith { _abort = true; [1, ""No route specified"", ""ConvoyTravel""] call A3A_fnc_log };" \n
-                         "if (isNull driver _vehicle) exitWith { _abort = true; [1, ""No driver in vehicle"", ""ConvoyTravel""] call A3A_fnc_log };" \n
-                         "if (!alive driver _vehicle) exitWith { _abort = true; [1, ""Dead driver in vehicle"", ""ConvoyTravel""] call A3A_fnc_log };" \n
+                         "if (isNull _vehicle) exitWith { _abort = true; diag_log text ""[ConvoyTravel-FSM]: Null vehicle input""; };" \n
+                         "if (count _route == 0) exitWith { _abort = true; diag_log text ""[ConvoyTravel-FSM]: No route specified""; };" \n
+                         "if (isNull driver _vehicle) exitWith { _abort = true; diag_log text ""[ConvoyTravel-FSM]: No driver in vehicle""; };" \n
+                         "if (!alive driver _vehicle) exitWith { _abort = true; diag_log text ""[ConvoyTravel-FSM]: Dead driver in vehicle""; };" \n
                          "" \n
                          "// Make sure our driver doesn't give a shit about the whole 'being shot' thing" \n
                          "// Might need this for commander too?" \n
@@ -165,7 +165,7 @@ class FSM
                                         to="End_and_Rejoin";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
                                         condition=/*%FSM<CONDITION""">*/"!canMove _vehicle || { !alive driver _vehicle };"/*%FSM</CONDITION""">*/;
-                                        action=/*%FSM<ACTION""">*/"[2, ""Vehicle or driver died during travel, abandoning"", ""ConvoyTravel""] call A3A_fnc_log;"/*%FSM</ACTION""">*/;
+                                        action=/*%FSM<ACTION""">*/"if (A3A_core_LogLevel >= 2) then { diag_log text ""[ConvoyTravel-FSM]: Vehicle or driver died during travel, abandoning"" };"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
                                 /*%FSM<LINK "HasArrived">*/
@@ -176,7 +176,7 @@ class FSM
                                         to="End_and_Unload";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
                                         condition=/*%FSM<CONDITION""">*/"_vehicle distance _destination < 100;"/*%FSM</CONDITION""">*/;
-                                        action=/*%FSM<ACTION""">*/"[3, ""Convoy vehicle arrived at destination"", ""ConvoyTravel""] call A3A_fnc_log;"/*%FSM</ACTION""">*/;
+                                        action=/*%FSM<ACTION""">*/"if (A3A_core_LogLevel >= 3) then { diag_log text ""[ConvoyTravel-FSM]: Convoy vehicle arrived at destination"" };"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
                                 /*%FSM<LINK "At_Next_Pos">*/
@@ -202,7 +202,7 @@ class FSM
                                         to="End_and_Rejoin";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
                                         condition=/*%FSM<CONDITION""">*/"time > _timeout;"/*%FSM</CONDITION""">*/;
-                                        action=/*%FSM<ACTION""">*/"[2, ""Vehicle stuck during travel, abandoning"", ""ConvoyTravel""] call A3A_fnc_log;"/*%FSM</ACTION""">*/;
+                                        action=/*%FSM<ACTION""">*/"if (A3A_core_LogLevel >= 2) then { diag_log text ""[ConvoyTravel-FSM]: Vehicle stuck during travel, abandoning"" };"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
                         };
